@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>饥荒全攻略 · 手游新家园 + Steam联机版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2ecdc; --bg2:#e7dcc0; --card:#fffaf0; --card2:#f6edd4;
+  --ink:#2b2118; --ink2:#5d4f3d; --line:#d5c49e;
+  --accent:#b3541e; --accent2:#7a4a12; --gold:#c9971c;
+  --good:#3e7a3a; --bad:#b03a2e; --blue:#2f5d7a;
+  --steam:#31556e; --steam2:#e8eef1;
+  --shadow:0 2px 10px rgba(60,40,10,.12);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16120f; --bg2:#1e1915; --card:#26201a; --card2:#2e2720;
+    --ink:#f0e6d2; --ink2:#c4b49a; --line:#4a3f31;
+    --accent:#e07b3f; --accent2:#e0a75e; --gold:#d9a441;
+    --good:#7fbf7a; --bad:#e08a7d; --blue:#7fb3d5;
+    --steam:#8fb8cf; --steam2:#22303a;
+    --shadow:0 2px 10px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3,.serif{font-family:"Noto Serif SC",serif}
+button,select,input{min-height:40px;font:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+
+/* Hero */
+.hero{padding:26px 0 4px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,44px);font-weight:900;margin:6px 0;line-height:1.2}
+.hero p{color:var(--ink2);margin:0 auto;max-width:660px;font-size:15px}
+.hero .rule{width:120px;height:3px;background:var(--gold);margin:16px auto 0;border-radius:2px}
+
+/* Version switch */
+.vswitch{position:sticky;top:0;z-index:40;background:var(--bg);padding:12px 0 8px}
+.vswitch-in{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card2);border:1.5px solid var(--line);border-radius:999px;padding:5px;max-width:560px;margin:0 auto}
+.vswitch button{border:none;background:transparent;color:var(--ink2);border-radius:999px;padding:8px 6px;font-weight:900;cursor:pointer;font-size:15.5px;line-height:1.3}
+.vswitch button small{display:block;font-size:11.5px;font-weight:500;opacity:.85}
+.vswitch button.on-m{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+.vswitch button.on-s{background:var(--steam);color:#fff;box-shadow:var(--shadow)}
+@media (prefers-color-scheme: dark){ .vswitch button.on-s{background:#3d6a86} }
+
+/* Sub nav */
+.nav{position:sticky;top:74px;z-index:30;background:var(--bg);padding:6px 0 8px}
+.nav-in{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 15px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:38px}
+.nav button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ver{display:none}
+.ver.on{display:block}
+section.page{display:none;padding-top:6px}
+section.page.on{display:block}
+h2.sec{font-size:24px;font-weight:900;margin:14px 0 4px}
+p.sub{color:var(--ink2);margin:0 0 16px;font-size:14px}
+.ver-tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 10px;margin-left:8px;vertical-align:middle}
+.ver-tag.m{background:var(--accent);color:#fff}
+.ver-tag.s{background:var(--steam);color:#fff}
+
+/* Cards & generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:1fr 1fr 1fr}}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.kv:last-child{border-bottom:none}
+.kv b{text-align:right}
+.tip{font-size:14px;color:var(--ink2)}
+.warn{border-radius:10px;padding:12px 14px;font-size:14px;margin-top:12px;background:var(--card2);border:1px solid var(--line)}
+.warn b{color:var(--accent)}
+.note-unverified{border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:12px;background:var(--steam2);border:1px dashed var(--steam);color:var(--ink)}
+footer{margin-top:36px;text-align:center;color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+.empty{padding:28px;text-align:center;color:var(--ink2)}
+
+/* Calculator */
+.calc-top{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.calc-top label{font-size:13px;font-weight:700;color:var(--ink2);display:block;margin-bottom:4px}
+.calc-top input[type=number]{width:130px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font-size:20px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
+.season-big{font-family:"Noto Serif SC",serif;font-size:34px;font-weight:900;line-height:1.15}
+.bar{height:12px;border-radius:6px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.season-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.season-strip div{border-radius:10px;padding:10px 8px;text-align:center;font-size:13px;border:1.5px solid var(--line);background:var(--card2)}
+.season-strip div.cur{border-color:currentColor;font-weight:800;background:var(--card)}
+.season-strip .n{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:900;display:block}
+
+/* Search / filters / tables */
+.searchrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.searchrow input[type=search]{flex:1 1 200px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:4px 14px;font-weight:700;cursor:pointer;font-size:14px;min-height:36px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sortrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.sortrow .sort-label{font-size:13px;font-weight:700;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;padding:9px 8px;border-bottom:2px solid var(--line);color:var(--ink2);font-size:13px;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr td:first-child{font-weight:700}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.star{color:var(--gold)}
+@media(max-width:640px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+  td{border:none;padding:3px 0}
+  td::before{content:attr(data-l);color:var(--ink2);font-size:12px;font-weight:700;margin-right:8px}
+  td:first-child::before{content:""}
+  td:first-child{font-size:17px;font-family:"Noto Serif SC",serif}
+}
+
+/* Ranking */
+.rank-grid{display:grid;gap:12px;margin-bottom:14px}
+@media(min-width:720px){.rank-grid{grid-template-columns:1fr 1fr 1fr}}
+.rank-col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.rank-col h3{margin:0 0 8px;font-size:17px}
+.rank-col h3 small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--ink2);font-weight:400;margin-top:2px}
+.rank-list{list-style:none;margin:0;padding:0}
+.rank-list li{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.rank-list li:last-child{border-bottom:none}
+.rank-no{flex:0 0 22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--ink2)}
+.rank-list li.top1 .rank-no{background:var(--gold);border-color:var(--gold);color:#fff}
+.rank-list li.top1 .rank-name{font-weight:800}
+.rank-name{flex:1}
+.rank-val{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank-val.hp{color:var(--bad)} .rank-val.hu{color:var(--accent)} .rank-val.san{color:var(--blue)}
+
+/* Characters */
+.char h3{margin:0 0 2px;font-size:19px}
+.char .role{color:var(--accent);font-weight:700;font-size:13px}
+.ver-s .char .role{color:var(--steam)}
+.stats{display:flex;gap:14px;font-size:13.5px;color:var(--ink2);margin:8px 0;flex-wrap:wrap}
+.stats b{color:var(--ink)}
+.char p{margin:6px 0;font-size:14.5px}
+.diff{font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;border:1.5px solid;white-space:nowrap}
+.diff.easy{color:var(--good);border-color:var(--good)}
+.diff.mid{color:var(--gold);border-color:var(--gold)}
+.diff.hard{color:var(--bad);border-color:var(--bad)}
+
+/* Route / lists */
+.phase{margin-bottom:14px}
+.phase h3{margin:0 0 4px;font-size:18px}
+.phase h3 span{color:var(--accent)}
+.ver-s .phase h3 span{color:var(--steam)}
+ul.todo{list-style:none;margin:8px 0 0;padding:0}
+ul.todo li{padding:9px 12px 9px 40px;position:relative;background:var(--card2);border:1px solid var(--line);border-radius:10px;margin-bottom:7px;font-size:15px}
+ul.todo li::before{content:"◆";position:absolute;left:14px;top:9px;color:var(--gold);font-size:13px}
+ul.todo li b{color:var(--accent2)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;padding:8px 0;font-family:"Noto Serif SC",serif;font-size:16.5px;min-height:40px}
+details p{margin:4px 0 12px;font-size:14.5px;color:var(--ink2)}
+details p b{color:var(--ink)}
+.diffbox{border:1.5px dashed var(--steam);border-radius:12px;padding:12px 16px;font-size:14px;background:var(--steam2);margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>饥荒全攻略</h1>
+    <p>手游《饥荒新家园》和 Steam《饥荒联机版》合在一个站里：顶部切换版本，两边食谱数值、角色、科技、传送机制各归各的，绝不串味。手机上打开就能查，进游戏前先瞄一眼。</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="vswitch"><div class="vswitch-in">
+    <button id="vBtnM" class="on-m">📱 手游版<small>饥荒新家园 · 腾讯联机版</small></button>
+    <button id="vBtnS">💻 Steam 版<small>饥荒联机版 · Don't Starve Together</small></button>
+  </div></div>
+
+  <!-- ================= 手游版 ================= -->
+  <div class="ver ver-m on" id="verM">
+  <nav class="nav"><div class="nav-in" data-nav="m">
+    <button class="on" data-t="m-calc">🗓️ 天数 · 季节</button>
+    <button data-t="m-food">🍲 烹饪锅食谱</button>
+    <button data-t="m-chars">🧑‍🌾 角色图鉴</button>
+    <button data-t="m-tools">🛠️ 工具与科技</button>
+    <button data-t="m-route">🧭 开局路线</button>
+    <button data-t="m-revive">💀 复活保命</button>
+    <button data-t="m-boss">👹 BOSS 速查</button>
+    <button data-t="m-faq">💡 新手答疑</button>
+  </div></nav>
+
+  <section class="page on" id="s-m-calc">
+    <h2 class="sec">现在是第几天？离冬天还有多久？<span class="ver-tag m">手游版</span></h2>
+    <p class="sub">新家园默认世界一轮四季共 70 天：秋 20 天 → 冬 15 天 → 春 20 天 → 夏 15 天，循环往复。拖动或输入天数，立刻算出季节进度和要提前准备的东西。</p>
+    <div class="card">
+      <div class="calc-top">
+        <div><label for="mDayIn">当前天数（世界第几天）</label><input type="number" id="mDayIn" min="1" max="9999" value="1"></div>
+        <div style="flex:1;min-width:180px"><label>快捷拖动（第 1 – 140 天，两轮四季）</label><input type="range" id="mDayRange" min="1" max="140" value="1"></div>
+      </div>
+      <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+        <div><div class="season-big" id="mSeasonName">🍂 秋季</div><div class="tip" id="mSeasonSub">第 1 天 · 本季第 1 / 20 天</div></div>
+        <div style="flex:1;min-width:220px">
+          <div class="kv"><span>距离本季结束</span><b id="mToEnd">—</b></div>
+          <div class="kv"><span>下一个季节</span><b id="mNext">—</b></div>
+          <div class="kv"><span>第几个年头</span><b id="mYear">—</b></div>
+        </div>
+      </div>
+      <div class="bar"><i id="mBar" style="width:5%"></i></div>
+      <div class="season-strip" id="mStrip"></div>
+      <div class="warn" id="mWarn"></div>
+    </div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card">
+        <h3 style="margin:0 0 8px">四季生存要点</h3>
+        <div class="kv"><span>🍂 <b>秋季</b>（20天）</span><b>黄金发育期</b></div>
+        <p class="tip">温度舒服、资源全。任务只有一个：建家、探图、囤过冬物资。浆果丛、草、树枝、燧石全图跑，别宅家。</p>
+        <div class="kv"><span>❄️ <b>冬季</b>（15天）</span><b>会冻伤掉血</b></div>
+        <p class="tip">必须提前备好：保暖衣物（冬帽/牛角帽）、暖石、大量食物和木头。海象营地刷新，刷海象牙做步行手杖。季末巨鹿来拆家，听到吼声立刻跑远离家打。</p>
+        <div class="kv"><span>🌸 <b>春季</b>（20天）</span><b>多雨、潮湿</b></div>
+        <p class="tip">备雨伞/眼球伞防潮湿掉精神，避雷针护家。青蛙雨别硬刚，绕着走。春季也是种田、养蜂的好时候。</p>
+        <div class="kv"><span>☀️ <b>夏季</b>（15天）</span><b>会过热、自燃</b></div>
+        <p class="tip">备冰帽/西瓜帽、硝石吸热火坑，重要建筑旁放雪球发射器防自燃。太热就下洞穴避暑，顺便探遗迹。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px">关键天数提醒（默认世界）</h3>
+        <div class="kv"><span>第 5 天左右</span><b>一本科技（科学机器）落地</b></div>
+        <div class="kv"><span>第 9–11 天</span><b>第一次猎犬袭击临近，注意听狗叫</b></div>
+        <div class="kv"><span>第 21 天</span><b>入冬，保暖装备必须就位</b></div>
+        <div class="kv"><span>第 30 天左右</span><b>巨鹿（独眼巨鹿）大概率刷新</b></div>
+        <div class="kv"><span>第 36 天</span><b>入春，防雨防潮提上日程</b></div>
+        <div class="kv"><span>第 56 天</span><b>入夏，防暑防火必须就位</b></div>
+        <div class="kv"><span>第 71 天</span><b>第二年秋季，开始滚雪球发育</b></div>
+        <p class="tip" style="margin-top:10px">注：天数按默认世界设置计算；如果你在创建世界时改过季节长度，以游戏内为准。月圆夜（约每 20 天一轮）记得去格罗姆雕像附近，有额外收益。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="s-m-food">
+    <h2 class="sec">烹饪锅食谱速查<span class="ver-tag m">手游版</span></h2>
+    <p class="sub">烹饪锅放满 4 格食材才能开火。下面是新家园最实用的食谱，数值依次是 回饥饿 / 回血 / 回精神（精神就是脑子）。可以按名字、食材搜索，按需求筛选，还能一键按数值从高到低排序。<b>注意：手游版数值与 Steam 版不同，别拿 Steam 版的表套手游。</b></p>
+    <div id="mFoodRank"></div>
+    <div class="searchrow"><input type="search" id="mFoodQ" placeholder="搜食谱或食材，如：肉丸、蜂蜜、火龙果…"></div>
+    <div class="searchrow" id="mFoodFilters">
+      <button class="chip on" data-f="all">全部</button>
+      <button class="chip" data-f="hunger">顶饱</button>
+      <button class="chip" data-f="health">回血</button>
+      <button class="chip" data-f="sanity">回精神</button>
+      <button class="chip" data-f="easy">新手易做</button>
+    </div>
+    <div class="sortrow" id="mFoodSorts">
+      <span class="sort-label">排序：</span>
+      <button class="chip on" data-s="default">默认顺序</button>
+      <button class="chip" data-s="hp">❤️ 回生命最高</button>
+      <button class="chip" data-s="h">🍗 回饥饿最高</button>
+      <button class="chip" data-s="san">🧠 回精神最高</button>
+    </div>
+    <div id="mFoodTable"></div>
+    <p class="tip">填充物小知识：浆果、胡萝卜、蘑菇、冰块都能当填充；<b>树枝</b>是最廉价的填充但很多食谱禁用；怪物肉直接吃扣血扣精神，煮进锅里（每锅最多 1 块）就安全多了。食物放冰箱保鲜，腐烂了别扔——烂了还能当肥料，实在要吃先想想精神值。</p>
+  </section>
+
+  <section class="page" id="s-m-chars">
+    <h2 class="sec">角色图鉴<span class="ver-tag m">手游版</span></h2>
+    <p class="sub">新家园开局选谁差别很大。新手先从标注「易上手」的练起，熟悉机制后再挑战高难度角色。数值为生命 / 饥饿 / 精神上限。<b>手游版没有技能树系统</b>（那是 Steam 版的），解锁方式也和 Steam 版不同。</p>
+    <div class="searchrow" id="mCharFilters">
+      <button class="chip on" data-f="all">全部角色</button>
+      <button class="chip" data-f="easy">新手推荐</button>
+      <button class="chip" data-f="fight">战斗向</button>
+      <button class="chip" data-f="farm">种田 / 采集向</button>
+    </div>
+    <div class="grid c2" id="mCharGrid"></div>
+  </section>
+
+  <section class="page" id="s-m-tools">
+    <h2 class="sec">工具与科技<span class="ver-tag m">手游版</span></h2>
+    <p class="sub">新家园的科技线还是熟悉的节奏：一本科学机器 → 二本炼金引擎 → 魔法靠灵子分解器。下面是手游版里最先用得上的一批，配方以攻略正文已核对的为准；没写死配方的，游戏里站在科技旁看制作栏即可。<b>手游版没有技能树、没有沃利便携锅、没有制图桌和传送法杖+焦点</b>——那些是 Steam 版的，别在这边找。</p>
+    <div class="card phase">
+      <h3>🔬 科技站（解锁顺序）</h3>
+      <div class="kv"><span><b>科学机器</b>（一本）</span><b>金块 ×1 + 木头 ×4 + 石头 ×4</b></div>
+      <p class="tip">落地第一件事。解锁背包、长矛、木甲、烹饪锅这些基础件，金块挖带金纹的岩石出。</p>
+      <div class="kv"><span><b>炼金引擎</b>（二本）</span><b>科学机器之后解锁</b></div>
+      <p class="tip">解锁冰箱（食物保鲜）、避雷针（护家防雷劈）等进阶建筑，第 8–14 天金子够了就上。</p>
+      <div class="kv"><span><b>高礼帽</b></span><b>蜘蛛丝 ×6</b></div>
+      <p class="tip">在科学机器旁做，是灵子分解器的前置材料。蜘蛛丝打蜘蛛 / 拆蜘蛛巢得。</p>
+      <div class="kv"><span><b>灵子分解器</b>（魔法一本）</span><b>木板 ×4 + 活兔子 ×4 + 高礼帽 ×1</b></div>
+      <p class="tip">解锁魔法栏：重生护符、肉像雕像都在这里做。兔子要用陷阱抓活的，别打死。完整链条看「复活保命」页。</p>
+    </div>
+    <div class="grid c2">
+      <div class="card phase">
+        <h3>🪓 基础工具与武器</h3>
+        <ul class="todo">
+          <li><b>斧头 + 镐子</b>：落地先做，分别管砍树和挖矿/挖金纹岩石</li>
+          <li><b>长矛 + 木甲</b>：第一套战斗装备，打蜘蛛、猎犬、影怪都靠它</li>
+          <li><b>背包</b>：一本解锁，出门探图容量翻倍</li>
+          <li><b>火把</b>：永远留一组在身上，天黑没光源会被查理打死</li>
+          <li><b>陷阱</b>：抓活兔子（做灵子分解器）和抓兔子吃肉都靠它</li>
+          <li><b>触手尖刺</b>：沼泽触手掉落，伤害比长矛高，前期神器，过沼泽先摸一把</li>
+        </ul>
+      </div>
+      <div class="card phase">
+        <h3>🏠 基地设施与季节装备</h3>
+        <ul class="todo">
+          <li><b>烹饪锅</b>：生存分水岭，烧一批木炭就能准备，具体吃法看「烹饪锅食谱」页</li>
+          <li><b>冰箱 + 避雷针</b>：二本后优先做，一个管保鲜、一个管防雷</li>
+          <li><b>鸟笼 + 捕虫网</b>：抓鸟换蛋（水饺、培根煎蛋的蛋就靠它）</li>
+          <li><b>蜂箱</b>：蜂蜜是回血回精神的命脉，春天多产蜜</li>
+          <li><b>冬帽 / 牛角帽 + 暖石</b>：过冬保暖套装，第 21 天入冬前必须就位</li>
+          <li><b>眼球伞</b>：巨鹿掉的眼球做，春天防雨防潮神器</li>
+          <li><b>步行手杖</b>：海象牙做，冬天去冰原刷海象营地</li>
+          <li><b>雪球发射器</b>：夏天放在重要建筑旁防自燃</li>
+        </ul>
+      </div>
+    </div>
+    <div class="diffbox"><b>传送锚点（手游版）：</b>新家园地图上的传送锚点是<b>固定位置</b>的，走过去解锁后使用——位置是世界生成时定好的，不能自己想插哪插哪。Steam 版另有自造的传送法杖 + 传送焦点，那套手游版没有，两边别混。</div>
+  </section>
+
+  <section class="page" id="s-m-route">
+    <h2 class="sec">开局路线：第一个秋天怎么活<span class="ver-tag m">手游版</span></h2>
+    <p class="sub">新家园有主线剧情和家园系统，但生存底子还是这套节奏。照着阶段走，第一个冬天基本不会翻车。联机时和队友分工，效率翻倍。</p>
+    <div id="mRouteList"></div>
+    <div class="card">
+      <h3 style="margin:0 0 6px">选址建家的 4 个标准</h3>
+      <p class="tip" style="color:var(--ink);font-size:15px">① 靠近<b>猪王/桦树林</b>（猪人、格罗姆、木头都方便）② 附近有<b>牛群</b>（保暖 + 防猎犬 + 牛毛牛角）③ 离<b>沼泽</b>别太远（芦苇造纸、触手尖刺）④ 避开陨石区和猎犬丘陵。别选地图正中心就完事了，资源环绕才是好家。</p>
+    </div>
+  </section>
+
+  <section class="page" id="s-m-revive">
+    <h2 class="sec">复活项链怎么做？死了靠什么翻盘？<span class="ver-tag m">手游版</span></h2>
+    <p class="sub">你找的「复活项链」在游戏里叫<b>重生护符</b>（也叫生命护符），是戴在身上的复活道具：人死了原地满状态爬起来，不用跑尸、不用等队友。下面是完整配方、制作链条和材料来源，其他几种复活方式也一并列清。</p>
+    <div class="card">
+      <h3 style="margin:0 0 4px">💎 重生护符（复活项链）</h3>
+      <p class="tip" style="margin:0 0 8px">魔法栏道具，必须在<b>灵子分解器</b>旁制作 / 解锁原型。做出来<b>戴在项链栏里才生效</b>，放背包、放箱子都不算数。</p>
+      <div class="kv"><span>金块</span><b>× 3</b></div>
+      <div class="kv"><span>噩梦燃料</span><b>× 2</b></div>
+      <div class="kv"><span>红宝石</span><b>× 1</b></div>
+      <div class="kv"><span>前置科技</span><b>灵子分解器（魔法一本）</b></div>
+      <div class="warn"><b>效果：</b>佩戴时死亡会<b>原地复活</b>，护符消耗掉，复活瞬间周围的怪会被催眠几秒，够你捡起掉落撒腿跑。平时戴着还会慢慢把饥饿转成生命回血，但会磨护符耐久——耐久磨光就没了，所以日常赶路别一直戴着，探险、打 BOSS、过冬这种高危时刻再戴。联机时队友变幽灵后，也能附身（作祟）一枚放在地上的护符复活。</div>
+    </div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card">
+        <h3 style="margin:0 0 8px">制作链条：从零到护符</h3>
+        <ul class="todo">
+          <li>先做<b>科学机器</b>：金块 ×1 + 木头 ×4 + 石头 ×4（金块挖带金纹的岩石出）</li>
+          <li>在科学机器旁做<b>高礼帽</b>：蜘蛛丝 ×6（打蜘蛛 / 拆蜘蛛巢）</li>
+          <li>再做<b>灵子分解器</b>：木板 ×4 + 活兔子 ×4 + 高礼帽 ×1；兔子用陷阱抓活的，别打死</li>
+          <li>站在灵子分解器旁，集齐 3 金块 + 2 噩梦燃料 + 1 红宝石，魔法栏点<b>重生护符</b>做出来，立刻戴上</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px">三种材料去哪弄</h3>
+        <div class="kv"><span><b>金块</b></span><b>最容易</b></div>
+        <p class="tip">挖带金黄色纹路的岩石；也可以拿肉去桦树林找猪王换，一块肉换一个金块。</p>
+        <div class="kv"><span><b>噩梦燃料</b></span><b>要先降精神</b></div>
+        <p class="tip">把精神值压低（吃怪物肉、摘邪恶花、夜里贴怪站），爬行暗影怪和恐怖尖嘴怪会刷出来，打死掉噩梦燃料，护符只要 2 个。穿木甲拿长矛打二走一，别站撸。做护符用不着暗影操纵器，先打怪攒就行。</p>
+        <div class="kv"><span><b>红宝石</b></span><b>最稀缺</b></div>
+        <p class="tip">挖坟有概率挖出（顺带也可能直接挖到护符）；红色猎犬（火焰猎犬）掉落；下洞穴敲远古雕像 / 开遗迹箱子也有。挖到先锁箱子里，别顺手做别的。</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px">🌑 恶魔之花：噩梦燃料的另一条来源</h3>
+      <p class="tip" style="color:var(--ink);font-size:15px;margin:0 0 8px">护符要的噩梦燃料，除了打影怪，还能靠恶魔之花攒：采下它得到<b>深色花瓣</b>，<b>4 个深色花瓣合成 1 个噩梦燃料</b>。</p>
+      <div class="kv"><span><b>在哪刷</b></span><b>随世界生成</b></div>
+      <p class="tip">恶魔之花是世界生成时就刷好的，常见于<b>大理石树 / 雕像、零件、麦斯威尔之门</b>附近。探图时记下位置，缺燃料了去采一轮。</p>
+      <div class="kv"><span><b>能种吗</b></span><b>不能直接种</b></div>
+      <p class="tip">它没有种子、没法像普通花那样种下去。两个慢慢变多的办法：<b>满月时普通花会暂时变成恶魔之花</b>，趁那一晚去采；平时靠<b>蜜蜂授粉</b>也能很慢地扩繁，但速度真不快，别指望量产。</p>
+      <div class="warn"><b>理智警告：</b>靠近恶魔之花会持续掉理智，约 <b>−25 / 分钟</b>；采一朵再扣 <b>−5 理智</b>。采的时候别磨蹭，采完就走，理智太低旁边就该刷影怪了。采到的<b>深色花瓣别直接吃</b>——留着合成噩梦燃料才是正事。</div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px">🦝 浣猫人：新家园独有，别去惹它（Steam 版没有）</h3>
+      <p class="tip" style="color:var(--ink);font-size:15px">浣猫人（狸猫人）是<b>手游版独有</b>机制：<b>偷它的木箱被发现会被追打</b>，被打死后会被<b>拖进它的窝（牢房）</b>。牢房里会刷一只<b>食人花</b>，牢房里还有一扇<b>需要钥匙的门</b>。所以结论很简单：前期别手贱去翻浣猫人的箱子，真要去，先备好护符和装备再说。</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px">其他复活方式（按上手难度排）</h3>
+      <div class="kv"><span><b>告密的心脏</b>（拉队友）</span><b>草 ×3 + 蜘蛛腺体 ×1</b></div>
+      <p class="tip">联机最常用：活着的队友做好交给幽灵使用，立刻复活；代价是被救的人生命上限 −25%，之后用强心针补回来。制作的人还要扣 40 点生命，血不满别做。</p>
+      <div class="kv"><span><b>肉像雕像</b>（自己留后路）</span><b>木板 ×4 + 大肉 ×4 + 胡须 ×4</b></div>
+      <p class="tip">同样在灵子分解器做，摆在家里。死后在雕像处复活，装备掉在死亡地点要回去捡。雕像生效期间你的生命上限会先扣 30 点，复活后恢复。胡须：威尔逊刮胡子，或精神低时打黑化兔子掉。</p>
+      <div class="kv"><span><b>试金石</b>（地图自带）</span><b>免费，一次性</b></div>
+      <p class="tip">探图时遇到的木板台 + 猪头架，先点一下激活。死后幽灵飘过去作祟它就能复活，一块石头只能用一次，所以位置要记牢。</p>
+      <div class="kv"><span><b>绚丽之门</b>（出生点）</span><b>仅无尽模式</b></div>
+      <p class="tip">如果世界开的是无尽模式，死后回出生点大门作祟即可复活；生存模式没有这个待遇，老老实实备护符和雕像。</p>
+      <div class="warn"><b>新家园特有：</b>沙盒里全员阵亡后世界会被锁定，在<b>家园里做好重生护符</b>可以把存档重新激活，接着之前的进度继续玩——所以护符别只备一枚，多的存家园仓库里。</div>
+    </div>
+    <p class="tip" style="margin-top:12px">优先级记牢：<b>戴着的护符 ＞ 肉像雕像 ＞ 试金石</b>。出门探险前检查一遍：护符戴了没、耐久还剩多少、家里雕像立了没——三件都齐，冬天随便浪。</p>
+  </section>
+
+  <section class="page" id="s-m-boss">
+    <h2 class="sec">BOSS 速查<span class="ver-tag m">手游版</span></h2>
+    <p class="sub">打不过不丢人，先跑再说。下面是新手最先会遇到的几个，掉落都是关键道具，别错过。<b>手游版 BOSS 血量与 Steam 版不同，别串。</b></p>
+    <div id="mBossTable"></div>
+    <p class="tip">通用打法口诀：<b>打二走一</b>（打两下走开躲一击）适用于大部分地面 BOSS；实在打不过就引到牛群、猪人村、触手区借刀杀人。联机时一人拉仇恨、一人输出，比单刷轻松得多。</p>
+  </section>
+
+  <section class="page" id="s-m-faq">
+    <h2 class="sec">新手答疑<span class="ver-tag m">手游版</span></h2>
+    <p class="sub">刚玩新家园最常问的几个问题。</p>
+    <div id="mFaqList"></div>
+  </section>
+  </div><!-- /verM -->
+
+  <!-- ================= Steam 版 ================= -->
+  <div class="ver ver-s" id="verS">
+  <nav class="nav"><div class="nav-in" data-nav="s">
+    <button class="on" data-t="s-food">🍲 烹饪锅食谱</button>
+    <button data-t="s-chars">🧑‍🌾 角色图鉴</button>
+    <button data-t="s-tools">🛠️ 工具与科技</button>
+    <button data-t="s-season">🍂 四季与天数</button>
+    <button data-t="s-boss">👹 BOSS 速查</button>
+    <button data-t="s-route">🧭 开局路线</button>
+    <button data-t="s-revive">💀 复活与洞穴</button>
+  </div></nav>
+
+  <section class="page on" id="s-s-food">
+    <h2 class="sec">烹饪锅食谱全表（37 道）<span class="ver-tag s">Steam联机版</span></h2>
+    <p class="sub">烹饪锅本体：科学机器解锁，配方 <b>3 石砖 + 6 木炭 + 6 树枝</b>。锅内一次放 4 件食材，烹饪时间一般 10–40 秒。通用规则：怪物肉超过 2.0 会出怪物千层面；树枝超过 1 根常出失败料理；冰只能作填充，多数肉菜禁冰。数值 = 饥饿 / 生命 / 精神，保质期单位为天。<b>这套数值只适用于 Steam 版，和手游版不一样。</b></p>
+    <div id="sFoodRank"></div>
+    <div class="searchrow"><input type="search" id="sFoodQ" placeholder="搜菜名或食材，如：肉丸、蜂蜜、火龙果…"></div>
+    <div class="searchrow" id="sFoodFilters">
+      <button class="chip on" data-f="all">全部</button>
+      <button class="chip" data-f="hunger">顶饱</button>
+      <button class="chip" data-f="health">回血</button>
+      <button class="chip" data-f="sanity">回精神</button>
+      <button class="chip" data-f="long">保质期长</button>
+    </div>
+    <div class="sortrow" id="sFoodSorts">
+      <span class="sort-label">排序：</span>
+      <button class="chip on" data-s="default">默认顺序</button>
+      <button class="chip" data-s="hp">❤️ 回生命最高</button>
+      <button class="chip" data-s="h">🍗 回饥饿最高</button>
+      <button class="chip" data-s="san">🧠 回精神最高</button>
+      <button class="chip" data-s="spoil">🗓️ 保质期最长</button>
+    </div>
+    <div id="sFoodTable"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px">🥩 晒肉架产物（非锅菜）</h3>
+      <p class="tip" style="margin:0 0 8px">晒肉架配方：3 绳子 + 3 树枝 + 2 木炭，晒 8 小时（1 天）。</p>
+      <div class="kv"><span>小肉干（小肉/青蛙腿/鱼肉）</span><b>12.5 / 10 / 10 · 20 天</b></div>
+      <div class="kv"><span>大肉干（大肉）</span><b>37.5 / 20 / 15 · 20 天</b></div>
+      <div class="kv"><span>怪物肉干（怪物肉）</span><b>18.75 / −10 / −10 · 20 天（别吃，喂猪）</b></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px">👨‍🍳 沃利便携锅专属菜（Steam 版独有，手游版没有）</h3>
+      <p style="font-size:15px;margin:0 0 6px">沃利自带便携烹饪锅才能做：怪物鞑靼、蒜香烤土豆、土豆泥、早餐煎锅、香蕉奶昔、骨头汤、牛肉绿叶菜、意面等。</p>
+      <div class="note-unverified" style="margin-top:6px">这几道菜的精确配方与数值<b>未逐一核实</b>，这里只列名字，不编数字。要查数值请以游戏内食谱书为准。</div>
+    </div>
+    <p class="tip" style="margin-top:12px">另外提醒：DST 基础版<b>没有咖啡</b>（咖啡是单机《饥荒：海难》的内容），手游版也没有，两边都别找了。</p>
+  </section>
+
+  <section class="page" id="s-s-chars">
+    <h2 class="sec">角色图鉴（18 名）<span class="ver-tag s">Steam联机版</span></h2>
+    <p class="sub">DST 共有 18 名可玩角色（另有隐藏角色 Wonkey）。数值 = 生命 / 饥饿 / 精神上限。<b>Steam 版有技能树系统</b>（2023 年后陆续上线，升级解锁专属技能），手游版没有；DST 部分角色需付费解锁（沃拓克斯、沃特、旺达等）或用 2700 线轴编织。</p>
+    <div class="searchrow" id="sCharFilters">
+      <button class="chip on" data-f="all">全部角色</button>
+      <button class="chip" data-f="easy">新手推荐</button>
+      <button class="chip" data-f="mid">进阶</button>
+      <button class="chip" data-f="hard">高手 / 挑战</button>
+    </div>
+    <div class="grid c2" id="sCharGrid"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 6px">🙈 隐藏角色：Wonkey（猴子诅咒）</h3>
+      <p class="tip" style="color:var(--ink);font-size:15px;margin:0">被月亮诅咒变成猴子后可选，属性随诅咒阶段变化。<b>手游版没有这个角色。</b></p>
+    </div>
+  </section>
+
+  <section class="page" id="s-s-tools">
+    <h2 class="sec">工具与科技<span class="ver-tag s">Steam联机版</span></h2>
+    <p class="sub">科技站、工具、武器、防具、照明和过冬/避暑装备，全是 Steam 版配方。</p>
+    <div class="diffbox"><b>传送先说清（和手游版不同）：</b>DST 地图上的绿色传送锚点是<b>系统固定位置</b>，走过去解锁、永久可用，<b>不能自己建造、不能想插哪插哪</b>。自己能造的是<b>传送法杖 + 传送焦点</b>（见下方关键物品），法杖点自己只能传回焦点，也就是传回家。另外 <b>制图桌</b>是联机版专属（队友共享地图），手游版没有。</div>
+    <div id="sToolsBody"></div>
+  </section>
+
+  <section class="page" id="s-s-season">
+    <h2 class="sec">四季与天数计算<span class="ver-tag s">Steam联机版</span></h2>
+    <p class="sub">DST 一年同样是 70 天：秋 20 天 → 冬 15 天 → 春 20 天 → 夏 15 天，默认秋天开局。天数和手游版相同，但季节 BOSS、暴雨/野火机制细节不同，下面按 DST 写。</p>
+    <div class="card">
+      <div class="calc-top">
+        <div><label for="sDayIn">当前天数（世界第几天）</label><input type="number" id="sDayIn" min="1" max="9999" value="1"></div>
+        <div style="flex:1;min-width:180px"><label>快捷拖动（第 1 – 140 天）</label><input type="range" id="sDayRange" min="1" max="140" value="1"></div>
+      </div>
+      <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+        <div><div class="season-big" id="sSeasonName">🍂 秋季</div><div class="tip" id="sSeasonSub">第 1 天 · 本季第 1 / 20 天</div></div>
+        <div style="flex:1;min-width:220px">
+          <div class="kv"><span>距离本季结束</span><b id="sToEnd">—</b></div>
+          <div class="kv"><span>下一个季节</span><b id="sNext">—</b></div>
+          <div class="kv"><span>第几个年头</span><b id="sYear">—</b></div>
+        </div>
+      </div>
+      <div class="bar"><i id="sBar" style="width:5%"></i></div>
+      <div class="season-strip" id="sStrip"></div>
+      <div class="warn" id="sWarn"></div>
+    </div>
+    <div id="sSeasonTable" style="margin-top:14px"></div>
+  </section>
+
+  <section class="page" id="s-s-boss">
+    <h2 class="sec">BOSS 速查（16 个）<span class="ver-tag s">Steam联机版</span></h2>
+    <p class="sub">血量、出现条件、掉落和一句话打法。通用配置：木甲 + 橄榄球头盔 + 火腿棒是标配；波兰水饺 / 华夫饼 / 糖豆续命；引怪借刀（树精、牛群、猪人）最省资源；联机时一人拉仇恨、一人输出。</p>
+    <div id="sBossTable"></div>
+    <div class="note-unverified"><b>有争议：</b>「悲惨的毒菌蟾蜍」血量有两说——一说 99,999，一说 65,750，未最终核实，表中按 99,999 并标注争议，组队打之前心里有数即可。</div>
+  </section>
+
+  <section class="page" id="s-s-route">
+    <h2 class="sec">开局路线：前 10 天<span class="ver-tag s">Steam联机版</span></h2>
+    <p class="sub">照着天数走，第 21 天入冬前把过冬清单备齐。</p>
+    <div id="sRouteList"></div>
+    <div class="warn"><b>过冬清单（第 21 天前必须备好）：</b>暖石、冬季帽/牛毛帽、石火坑、20+ 肉丸或干肉、木甲 + 长矛、火把若干。冬天第 30 天巨鹿来袭，基地别建在必经之路上。</div>
+  </section>
+
+  <section class="page" id="s-s-revive">
+    <h2 class="sec">复活、农场与洞穴<span class="ver-tag s">Steam联机版</span></h2>
+    <p class="sub">DST 的复活方式以本页为准；洞穴与遗迹是 DST 的终局内容，手游版开放程度和配置不同，别串。</p>
+    <div id="sReviveTable"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px">复活项链（生命护符）材料链</h3>
+      <p class="tip" style="color:var(--ink);font-size:15px;margin:0">配方：<b>3 金块 + 2 噩梦燃料 + 1 红宝石</b>（灵子分解器）。噩梦燃料 = 4 深色花瓣在暗影操纵器合成，或杀影怪掉落（精神低时刷影怪）；红宝石 = 岩石区红宝石矿、坟墓、风滚草、红猎犬掉落；金块 = 金矿。</p>
+    </div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card">
+        <h3 style="margin:0 0 8px">🌱 农场种植要点</h3>
+        <ul class="todo">
+          <li>农田：园艺锄翻土 → 播种 → 浇水 → 施肥（粪便/腐烂物/鸟粪）；照顾好（浇水、除草、施肥）出大作物</li>
+          <li>必种：<b>火龙果</b>（火龙果派）、<b>南瓜</b>（南瓜饼干）、<b>胡萝卜</b>（肉丸填充）、<b>番茄/洋葱</b>（素食堡/辣椒）</li>
+          <li>巨型作物：同种作物 3×3 相邻可出巨型作物，敲碎掉多个</li>
+          <li>冬天作物不长，秋天多种多囤；鸟会偷种子，做稻草人或种在围墙里</li>
+        </ul>
+        <p class="tip" style="margin-top:8px">DST 农场是 2021 年「种瓜得瓜」重做后的系统（浇水/施肥/巨大作物），手游版农场机制不同。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px">🐷 猪村 / 牛群 / 兔子洞</h3>
+        <div class="kv"><span><b>猪村</b></span><b>喂 1 肉雇佣</b></div>
+        <p class="tip">猪屋旁喂猪人 1 肉可雇佣跟随砍树打怪；满月猪人变疯猪会攻击；猪王在猪村，用肉换金块（1 肉 = 1 金）。</p>
+        <div class="kv"><span><b>牛群</b></span><b>夜里剃毛</b></div>
+        <p class="tip">草原牛群，春天发情期会主动攻击，平时中立；夜里牛睡觉时用剃刀剃毛（3 牛毛/头）做冬季帽/牛毛帽；杀牛掉 3 牛毛 + 4 大肉，25% 掉牛角。</p>
+        <div class="kv"><span><b>兔子洞</b></span><b>陷阱抓兔</b></div>
+        <p class="tip">1 兔子 = 1 小肉，冬天兔子变黑兔子。</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px">🕳️ 洞穴与遗迹入门</h3>
+      <ul class="todo">
+        <li>洞穴入口在地图上的裂缝/洞口，下洞带<b>矿工帽 + 提灯 + 足够食物</b>；洞里有发光蘑菇、兔人、蜘蛛、蝙蝠</li>
+        <li>遗迹在洞穴深处：<b>远古守护者</b>（10000 血）、发条怪物（骑士/主教/战车）掉齿轮；遗迹箱子出宝石、铥矿</li>
+        <li><b>铥矿</b>做铥矿装备（铥矿皇冠/铥矿甲），后期神装；远古祭坛召唤远古织影者</li>
+        <li>洞穴里精神掉得快，带回精神食物（冰淇淋/果冻沙拉）或花环</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px">🌑 噩梦燃料与暗影科技</h3>
+      <p class="tip" style="color:var(--ink);font-size:15px;margin:0 0 6px">噩梦燃料：4 深色花瓣（采恶魔之花得）在暗影操纵器合成 1 个；或精神低时杀影怪掉落。恶魔之花不能种，只能等刷新或采集；大理石树、零件、麦斯威尔之门附近有；月圆之夜普通花会变恶魔之花；采花掉精神、可能刷影怪。暗影剑 / 夜甲 / 暗影甲都要噩梦燃料，是后期战力核心。</p>
+      <p class="tip" style="margin:0">注：DST 里<b>没有浣猫人</b>——那是手游版独有的，别在 Steam 版里找它。</p>
+    </div>
+  </section>
+  </div><!-- /verS -->
+
+  <footer>
+    <p style="margin:0 0 6px">手游版数据基于《饥荒：新家园》（腾讯联机版）通用玩法与默认世界设置；Steam 版数据核查自 Don't Starve Wiki、Steam 社区指南等公开资料（2026 年 11 月核查），个别条目已在页内标注「未核实 / 有争议」。版本更新后数值可能调整，以游戏内为准。</p>
+    <p style="margin:0">祝王老板两个版本都活过第一个冬天 🏕️</p>
+  </footer>
+</div>
+
+<script>
+/* ================= 版本切换 ================= */
+var curVer = 'm';
+function setVer(v){
+  curVer = v;
+  document.getElementById('verM').classList.toggle('on', v === 'm');
+  document.getElementById('verS').classList.toggle('on', v === 's');
+  var bm = document.getElementById('vBtnM'), bs = document.getElementById('vBtnS');
+  bm.className = v === 'm' ? 'on-m' : '';
+  bs.className = v === 's' ? 'on-s' : '';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('vBtnM').addEventListener('click', function(){ setVer('m'); });
+document.getElementById('vBtnS').addEventListener('click', function(){ setVer('s'); });
+
+/* ================= 页签切换（两个版本通用） ================= */
+document.querySelectorAll('.nav-in').forEach(function(nav){
+  var btns = nav.querySelectorAll('button');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var verBox = b.closest('.ver');
+      verBox.querySelectorAll('section.page').forEach(function(s){ s.classList.remove('on'); });
+      document.getElementById('s-' + b.dataset.t).classList.add('on');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+});
+
+/* ================= 季节计算器（共用逻辑，两版各一份） ================= */
+function makeCalc(prefix, warns){
+  var SEASONS = [
+    {name:'秋季', icon:'🍂', days:20, color:'#b3541e', next:'冬季'},
+    {name:'冬季', icon:'❄️', days:15, color:'#2f5d7a', next:'春季'},
+    {name:'春季', icon:'🌸', days:20, color:'#4d7a3a', next:'夏季'},
+    {name:'夏季', icon:'☀️', days:15, color:'#b8860b', next:'秋季'}
+  ];
+  function seasonOf(day){
+    var cyc = (day - 1) % 70, acc = 0;
+    for (var i = 0; i < SEASONS.length; i++){
+      if (cyc < acc + SEASONS[i].days) return {idx:i, dayIn:cyc - acc + 1};
+      acc += SEASONS[i].days;
+    }
+  }
+  function calc(){
+    var inp = document.getElementById(prefix + 'DayIn');
+    var d = parseInt(inp.value, 10);
+    if (isNaN(d) || d < 1) d = 1;
+    var r = seasonOf(d), s = SEASONS[r.idx];
+    var nm = document.getElementById(prefix + 'SeasonName');
+    nm.textContent = s.icon + ' ' + s.name;
+    nm.style.color = s.color;
+    document.getElementById(prefix + 'SeasonSub').textContent = '世界第 ' + d + ' 天 · 本季第 ' + r.dayIn + ' / ' + s.days + ' 天';
+    document.getElementById(prefix + 'ToEnd').textContent = '还剩 ' + (s.days - r.dayIn) + ' 天';
+    document.getElementById(prefix + 'Next').textContent = s.next;
+    document.getElementById(prefix + 'Year').textContent = '第 ' + (Math.floor((d - 1) / 70) + 1) + ' 年';
+    var bar = document.getElementById(prefix + 'Bar');
+    bar.style.width = (r.dayIn / s.days * 100) + '%';
+    bar.style.background = s.color;
+    document.getElementById(prefix + 'Warn').innerHTML = warns[r.idx];
+    document.getElementById(prefix + 'Strip').innerHTML = SEASONS.map(function(x, i){
+      return '<div class="' + (i === r.idx ? 'cur' : '') + '" style="color:' + x.color + '"><span class="n">' + x.icon + ' ' + x.name + '</span>' + x.days + ' 天</div>';
+    }).join('');
+    if (d <= 140) document.getElementById(prefix + 'DayRange').value = d;
+  }
+  document.getElementById(prefix + 'DayIn').addEventListener('input', calc);
+  document.getElementById(prefix + 'DayRange').addEventListener('input', function(){
+    document.getElementById(prefix + 'DayIn').value = this.value; calc();
+  });
+  calc();
+}
+makeCalc('m', [
+  '<b>秋季发育期：</b>抓紧探图、建家、囤物资。冬天要用的保暖衣 + 暖石 + 食物，最好在第 18 天前备齐。',
+  '<b>冬季警告：</b>出门必带暖石和保暖衣，不然冻伤掉血。第 30 天左右巨鹿可能来拆家，听到吼声立刻离开建筑区再打。海象营地已刷新，可以去刷海象牙。',
+  '<b>春季提醒：</b>雨多潮湿，备好雨具防掉精神，家里记得插避雷针。小心青蛙雨，绕开走别硬刚。',
+  '<b>夏季警告：</b>过热会掉血，建筑会自燃！备冰帽/硝石火坑，重要建筑旁放雪球发射器。太热就下洞穴避暑。'
+]);
+makeCalc('s', [
+  '<b>秋季（Steam版）：</b>开局黄金期：疯狂攒资源、探图、建基地；第 20 天前备好过冬物资。熊獾第 30 天左右（秋末）会来，提前预警。',
+  '<b>冬季（Steam版）：</b>严寒掉血，暖石烤热随身带；巨鹿第 30 天左右来拆家，把战场引到远离基地处；冰川可挖冰。',
+  '<b>春季（Steam版）：</b>鹿鸭会来，暴雨让你潮湿掉精神、工具打滑，还有青蛙雨和发狂的蜜蜂；雨季别穿木甲（潮湿加速腐坏），蜂箱春天多产蜜。',
+  '<b>夏季（Steam版）：</b>过热掉血、基地会野火自燃！备西瓜帽/冰火堆/冻凉的暖石/硝石/灭火器，基地周围铺石地防火；蚁狮在沙漠绿洲，先喂冰暖石降温才能打。'
+]);
+
+/* ================= 通用食谱渲染（搜索/筛选/排序/排行） ================= */
+function foodModule(cfg){
+  var state = {f:'all', s:'default'};
+  function top(key, n){ return cfg.data.slice().sort(function(a,b){ return b[key]-a[key]; }).slice(0,n); }
+  function renderRank(){
+    var cols = [
+      {key:'hp', cls:'hp', title:'❤️ 回生命最高', sub:'打完架、残血了先吃这些', fmt:function(v){ return (v>0?'+':'') + v + ' 生命'; }},
+      {key:'h', cls:'hu', title:'🍗 回饥饿最高', sub:'饿得掉血时最顶饱的', fmt:function(v){ return '+' + v + ' 饥饿'; }},
+      {key:'san', cls:'san', title:'🧠 回精神最高', sub:'精神快空了吃这些', fmt:function(v){ return (v>0?'+':'') + v + ' 精神'; }}
+    ];
+    var html = '<div class="rank-grid">';
+    cols.forEach(function(c){
+      html += '<div class="rank-col"><h3>' + c.title + '<small>' + c.sub + '</small></h3><ol class="rank-list">';
+      top(c.key, 5).forEach(function(f, i){
+        html += '<li class="' + (i===0?'top1':'') + '"><span class="rank-no">' + (i+1) + '</span><span class="rank-name">' + f.n + '</span><span class="rank-val ' + c.cls + '">' + c.fmt(f[c.key]) + '</span></li>';
+      });
+      html += '</ol></div>';
+    });
+    document.getElementById(cfg.rankId).innerHTML = html + '</div>';
+  }
+  function render(){
+    var q = document.getElementById(cfg.qId).value.trim();
+    var rows = cfg.data.filter(function(f){
+      if (state.f !== 'all' && f.tags.indexOf(state.f) < 0) return false;
+      if (q && f.n.indexOf(q) < 0 && f.r.indexOf(q) < 0 && (f.note||'').indexOf(q) < 0) return false;
+      return true;
+    });
+    if (state.s !== 'default') rows = rows.slice().sort(function(a,b){ return b[state.s]-a[state.s]; });
+    var box = document.getElementById(cfg.tableId);
+    if (!rows.length){ box.innerHTML = '<div class="card empty">没找到匹配的食谱，换个关键词试试。</div>'; return; }
+    var html = '<table><thead><tr><th>食谱</th><th>配方（4 格）</th><th>饥饿</th><th>生命</th><th>精神</th>' + (cfg.spoil ? '<th>保质期</th>' : '') + '<th>备注</th></tr></thead><tbody>';
+    rows.forEach(function(f){
+      html += '<tr><td>' + (f.star ? '<span class="star">⭐</span> ' : '') + f.n + '</td><td data-l="配方">' + f.r + '</td>' +
+        '<td data-l="饥饿" class="num">+' + f.h + '</td>' +
+        '<td data-l="生命" class="num">' + (f.hp>0?'+':'') + f.hp + '</td>' +
+        '<td data-l="精神" class="num">' + (f.san>0?'+':(f.san<0?'':'+')) + f.san + '</td>' +
+        (cfg.spoil ? '<td data-l="保质期" class="num">' + f.spoilTxt + '</td>' : '') +
+        '<td data-l="备注">' + (f.note||'') + '</td></tr>';
+    });
+    box.innerHTML = html + '</tbody></table>';
+  }
+  document.getElementById(cfg.qId).addEventListener('input', render);
+  document.querySelectorAll('#' + cfg.filtersId + ' .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      document.querySelectorAll('#' + cfg.filtersId + ' .chip').forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on'); state.f = c.dataset.f; render();
+    });
+  });
+  document.querySelectorAll('#' + cfg.sortsId + ' .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      document.querySelectorAll('#' + cfg.sortsId + ' .chip').forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on'); state.s = c.dataset.s; render();
+    });
+  });
+  renderRank(); render();
+}
+</script>
+<script>
+/* ================= 手游版数据 ================= */
+var M_FOODS = [
+  {n:'肉丸', r:'任意肉 ×1 + 填充 ×3（浆果/胡萝卜/冰块都行，禁用树枝）', h:62.5, hp:3, san:5, tags:['easy','hunger'], note:'新手之神，前期性价比最高'},
+  {n:'波兰水饺', r:'肉 ×1 + 蛋 ×1 + 菜 ×1 + 填充 ×1', h:37.5, hp:40, san:15, tags:['health','easy'], note:'回血主力，蛋从鸟笼换'},
+  {n:'培根煎蛋', r:'蛋 ×2 + 肉度 1.5 以上（如大肉+怪物肉）', h:75, hp:20, san:5, tags:['hunger'], note:'又顶饱又回血'},
+  {n:'蜂蜜火腿', r:'蜂蜜 ×1 + 肉度 2 以上 + 填充 ×1（禁树枝）', h:75, hp:30, san:5, tags:['health','hunger'], note:'养蜂后的稳定回血餐'},
+  {n:'蜜汁卤肉', r:'蜂蜜 ×1 + 肉 ×1 + 填充 ×2（禁树枝）', h:37.5, hp:20, san:5, tags:['health','easy'], note:'蜂蜜火腿的低配版'},
+  {n:'火龙果派', r:'火龙果 ×1 + 填充 ×3（禁肉、禁蛋，树枝可）', h:75, hp:40, san:5, tags:['health','hunger'], note:'种出火龙果后闭眼做'},
+  {n:'太妃糖', r:'蜂蜜 ×3 + 填充 ×1（树枝可）', h:25, hp:-3, san:33, tags:['sanity'], note:'回精神神器，吃多掉点血无所谓'},
+  {n:'冰淇淋', r:'冰块 + 乳制品（羊奶/黄油）+ 蜂蜜 + 填充', h:25, hp:0, san:50, tags:['sanity'], note:'回精神天花板，夏天还降温'},
+  {n:'西瓜冰棍', r:'西瓜 ×1 + 冰块 ×1 + 树枝 ×1 + 填充 ×1', h:12.5, hp:3, san:20, tags:['sanity'], note:'夏季降温 + 回精神'},
+  {n:'肉串', r:'肉 ×1 + 树枝 ×1 + 填充 ×2', h:37.5, hp:3, san:5, tags:['easy'], note:'前期过渡菜'},
+  {n:'炖肉汤', r:'肉度 3 以上（大肉×2+怪物肉等）+ 填充 ×1（禁树枝）', h:150, hp:12, san:5, tags:['hunger'], note:'一锅吃一天，大胃王最爱'},
+  {n:'火鸡大餐', r:'鸡腿 ×2 + 肉 ×1 + 菜或果 ×1', h:75, hp:20, san:5, tags:['hunger','health'], note:'浆果园引火鸡，秋天限定快乐'},
+  {n:'鱼排', r:'鱼 ×1 + 树枝 ×1 + 填充 ×2', h:37.5, hp:40, san:5, tags:['health'], note:'钓鱼党的回血餐'},
+  {n:'鳗鱼寿司 / 鱼卷', r:'鱼 + 海带/菜 + 填充', h:37.5, hp:20, san:10, tags:['health'], note:'靠海建家的福利'},
+  {n:'南瓜饼干', r:'南瓜 ×1 + 蜂蜜 ×2 + 填充 ×1', h:37.5, hp:0, san:15, tags:['sanity'], note:'种田出南瓜后顺手做'},
+  {n:'浆果酱 / 果酱', r:'浆果 ×4（或任意水果 2.5 度）', h:37.5, hp:3, san:5, tags:['easy'], note:'浆果多到吃不完时的归宿'},
+  {n:'什锦干果', r:'桦栗果 ×1 + 浆果 ×1 + 水果 ×1 + 填充 ×1', h:12.5, hp:30, san:5, tags:['health','easy'], note:'桦树林特产，小回血很方便'},
+  {n:'花瓣沙拉', r:'仙人掌花 / 花瓣菜组合（菜度）', h:12.5, hp:40, san:5, tags:['health'], note:'沙漠仙人掌开花季限定回血'}
+];
+foodModule({data:M_FOODS, rankId:'mFoodRank', qId:'mFoodQ', filtersId:'mFoodFilters', sortsId:'mFoodSorts', tableId:'mFoodTable', spoil:false});
+
+var M_CHARS = [
+  {n:'威尔逊', role:'均衡 · 科学家', hp:150, hu:150, san:200, d:'easy', dt:'易上手', tags:['easy'], desc:'没有短板的标准角色，胡子长长了冬天还能保暖（剃掉做肉像雕像复活）。', tip:'新手第一局就选他，熟悉全流程。'},
+  {n:'薇洛', role:'纵火者 · 火女', hp:150, hu:150, san:120, d:'easy', dt:'易上手', tags:['easy','fight'], desc:'自带无限打火机，免疫火焰伤害，精神低时会自己点火。冬天取暖方便。', tip:'注意管好手，别把自己家点了。'},
+  {n:'温蒂', role:'双子 · 召唤流', hp:150, hu:150, san:200, d:'easy', dt:'易上手', tags:['easy','fight'], desc:'姐姐阿比盖尔的鬼魂帮她打怪，自身攻击只有 0.75 倍。刷蜘蛛、蜜蜂一流。', tip:'黄昏和夜晚阿比盖尔最强，刷怪挑时间。'},
+  {n:'沃尔夫冈', role:'大力士', hp:200, hu:200, san:200, d:'mid', dt:'中等', tags:['fight'], desc:'吃饱变身大力士，伤害最高可达 2 倍，但饿得也快，怕黑怕怪扣精神多。', tip:'打 BOSS 前先吃炖肉汤，健身房练起来。'},
+  {n:'薇克巴顿', role:'图书管理员 · 法爷奶奶', hp:150, hu:150, san:250, d:'mid', dt:'中等', tags:['farm','fight'], desc:'能读书放法术（催熟植物、召唤闪电等），开局自带科技，不能睡觉、只吃新鲜食物。', tip:'种田流的核心，书籍就是她的武器库。'},
+  {n:'伍迪', role:'伐木工 · 变身流', hp:150, hu:150, san:200, d:'easy', dt:'易上手', tags:['easy','farm'], desc:'斧头露西砍树飞快，吃怪物肉或月圆会变身海狸/驼鹿/鹅。', tip:'砍树效率全游戏前列，建家开荒神器。'},
+  {n:'WX-78', role:'机器人', hp:150, hu:150, san:150, d:'mid', dt:'中等', tags:['fight'], desc:'吃齿轮升级三维，吃坏的食物不扣属性，被雷劈加速回血，但淋雨会生锈掉血。', tip:'下遗迹刷齿轮是他的成长之路，春季注意防雨。'},
+  {n:'麦斯威尔', role:'暗影法师', hp:75, hu:150, san:200, d:'hard', dt:'难上手', tags:['farm','fight'], desc:'血最薄但精神回复快，能召唤暗影仆从帮砍树挖矿，分身打怪。', tip:'操作好再玩，走位风骚才能活。'},
+  {n:'薇格弗德', role:'女武神 · 战斗狂', hp:200, hu:120, san:120, d:'mid', dt:'中等', tags:['fight'], desc:'天生 1.25 倍攻击 + 25% 减伤，打怪回血回精神，但只吃肉食。', tip:'战斗新手友好，靠打架就能维持状态。'},
+  {n:'韦伯', role:'小蜘蛛', hp:175, hu:175, san:100, d:'easy', dt:'易上手', tags:['easy','farm'], desc:'蜘蛛不主动打他，能养蜘蛛大军，吃怪物肉无惩罚，但猪人会打他。', tip:'住蜘蛛区旁边，丝绸和腺体管够。'},
+  {n:'沃特', role:'小鱼人', hp:150, hu:200, san:150, d:'mid', dt:'中等', tags:['farm'], desc:'素食主义者（只吃素），能招募鱼人当帮手，在沼泽如鱼得水。', tip:'种田 + 鱼人大军，另一种打开方式。'},
+  {n:'沃利', role:'大厨', hp:150, hu:250, san:200, d:'mid', dt:'中等', tags:['farm'], desc:'自带便携烹饪锅，能做专属料理加成，但重复吃同一种食物收益递减。', tip:'美食家玩法，联机时全队的后勤保障。'}
+];
+var mCharFilter = 'all';
+function renderMChars(){
+  var list = M_CHARS.filter(function(c){ return mCharFilter === 'all' || c.tags.indexOf(mCharFilter) >= 0; });
+  document.getElementById('mCharGrid').innerHTML = list.map(function(c){
+    return '<div class="card char"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>' + c.n + '</h3><span class="diff ' + c.d + '">' + c.dt + '</span></div>' +
+      '<div class="role">' + c.role + '</div>' +
+      '<div class="stats"><span>生命 <b>' + c.hp + '</b></span><span>饥饿 <b>' + c.hu + '</b></span><span>精神 <b>' + c.san + '</b></span></div>' +
+      '<p>' + c.desc + '</p><p class="tip">💡 ' + c.tip + '</p></div>';
+  }).join('') || '<div class="card empty">这个分类下暂无角色。</div>';
+}
+document.querySelectorAll('#mCharFilters .chip').forEach(function(c){
+  c.addEventListener('click', function(){
+    document.querySelectorAll('#mCharFilters .chip').forEach(function(x){ x.classList.remove('on'); });
+    c.classList.add('on'); mCharFilter = c.dataset.f; renderMChars();
+  });
+});
+renderMChars();
+
+var M_ROUTE = [
+  {t:'第 1–3 天', s:'落地采集 + 探图', items:['撸<b>树枝、草、燧石</b>各一组，先做斧头和镐子','沿着地形边缘跑图，标记<b>牛群、猪村、沼泽、桦树林</b>位置','晚上用火把赶路别停，探图效率就是发育速度','吃浆果胡萝卜顶着，别在吃的上面花时间做锅']},
+  {t:'第 4–7 天', s:'定居 + 一本科技', items:['按选址标准定居，放下<b>科学机器</b>，解锁背包、长矛、木甲','砍树囤木头，烧一批<b>木炭</b>准备做烹饪锅','移植浆果丛、草丛、树枝丛到家附近（记得施肥）','做出<b>烹饪锅</b>，第一锅肉丸下肚，生活质量起飞']},
+  {t:'第 8–14 天', s:'二本 + 基础产业', items:['金子够了就上<b>炼金引擎（二本）</b>，解锁冰箱、避雷针','挖矿囤金子硝石；打蜘蛛攒丝做<b>鸟笼 + 捕虫网</b>','种下第一批作物 / 围一片蜂箱（蜂蜜是回血回精神的命脉）','探完主要地表，顺路敲猪人房、开坟（量力而行）']},
+  {t:'第 15–20 天', s:'过冬总备战', items:['保暖套装：<b>冬帽或牛角帽 + 暖石</b>，人手一份','冰箱塞满<b>肉丸、水饺、培根煎蛋</b>，木头囤 3 组以上','家周围插好避雷针，灭火器（雪球发射器）材料先备着','保命保险：<b>灵子分解器 + 重生护符</b>做出来戴上（3 金块 + 2 噩梦燃料 + 1 红宝石），配方见「复活保命」页','第 20 天晚上别乱跑——明天入冬']},
+  {t:'第 21–35 天', s:'冬季生存', items:['出门带暖石（火堆旁烤热），回家第一件事给暖石回火','去冰原刷<b>海象</b>：海象牙做步行手杖，海象帽回精神','企鹅蛋、冰块大量囤，冰块是万能填充物','<b>第 30 天左右巨鹿</b>：听到吼声跑出家再打，掉的眼球做眼球伞，春天无敌']},
+  {t:'第 36 天起', s:'春夏过渡', items:['春季：眼球伞/雨伞 + 防潮，开始大规模种田养蜂','夏季前：<b>硝石吸热火坑 + 冰帽 + 雪球发射器</b>三件套就位','有余力下洞穴探遗迹、打远古，装备再上一个台阶','联机分工：一人种田做饭、一人探图打怪、一人建家搞基建']}
+];
+document.getElementById('mRouteList').innerHTML = M_ROUTE.map(function(p){
+  return '<div class="card phase"><h3><span>' + p.t + '</span> · ' + p.s + '</h3><ul class="todo">' +
+    p.items.map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul></div>';
+}).join('');
+
+var M_BOSS = [
+  {n:'独眼巨鹿', w:'冬季季末（约第 30 天）刷新在玩家附近', hp:'2000', drop:'眼球（做眼球伞）、肉', tip:'打二走一；千万别在家边上打，它拆建筑一流。引到树林让树精帮忙也行。'},
+  {n:'熊獾', w:'秋季季末刷新，会翻箱倒柜找吃的', hp:'3000', drop:'熊皮（做保暖背心/冬装）、肉', tip:'把食物放它够不着的地方；打它掉毛别贪。它不主动拆家，喂饱了会走。'},
+  {n:'鹿角鹅', w:'春季在池塘刷新点孵蛋', hp:'3000', drop:'羽毛（做羽毛扇/奢侈扇）、鸡腿', tip:'先清小鹅再打本体；它的旋风转圈攻击要拉开距离。'},
+  {n:'龙蝇', w:'夏季沙漠龙蝇岩浆池，全年可打', hp:'27500', drop:'鳞片（做鳞片护甲/火炉）、龙蝇皮', tip:'新手别单刷！联机组队、带好冰冻法杖和回血食物再去。'},
+  {n:'树精守卫', w:'砍树概率刷出，老树林更常见', hp:'600–3000（按体型）', drop:'活木（做魔法装备的关键材料）', tip:'打三走一，节奏很慢很好风筝。活木不够就靠它刷。'},
+  {n:'蜘蛛女王', w:'三级蜘蛛巢久置后爬出', hp:'2500', drop:'蜘蛛帽（指挥蜘蛛）、丝绸', tip:'先清小蜘蛛；或者直接引到牛群/猪村借刀杀人。'},
+  {n:'触手', w:'沼泽地表随机冒头', hp:'500', drop:'触手尖刺（前期神器武器）、触手皮', tip:'打一走一，别站撸。尖刺伤害比长矛高，新手过沼泽先摸一把。'},
+  {n:'猎犬袭击', w:'周期性来袭，天数越久规模越大', hp:'单只 150', drop:'犬牙（做缝补包/吹箭）、怪物肉', tip:'听到狗叫立刻往牛群/猪村跑，借刀杀人零消耗。家里常备木甲长矛。'}
+];
+document.getElementById('mBossTable').innerHTML = '<table><thead><tr><th>BOSS</th><th>出现时机</th><th>血量</th><th>关键掉落</th><th>打法要点</th></tr></thead><tbody>' +
+  M_BOSS.map(function(b){
+    return '<tr><td>' + b.n + '</td><td data-l="时机">' + b.w + '</td><td data-l="血量" class="num">' + b.hp + '</td><td data-l="掉落">' + b.drop + '</td><td data-l="打法">' + b.tip + '</td></tr>';
+  }).join('') + '</tbody></table>';
+
+var M_FAQ = [
+  {q:'新家园和电脑上的饥荒联机版有什么区别？', a:'核心生存玩法（四季、烹饪锅、科技、BOSS）基本一致，新家园是腾讯做的<b>手游联机版</b>：多了主线剧情、家园建造、宠物和社交玩法，操作和数值针对手机做了简化，节奏更快、更适合和朋友开黑。老玩家上手零门槛。本站顶部可以切换到 Steam 版看那边的完整数据，两边数值不要混用。'},
+  {q:'死了怎么办？能复活吗？', a:'联机模式下队友可以用<b>告密的心脏</b>（3 草 + 1 蜘蛛腺体）拉你，或者去试金石/绚丽之门复活（扣生命上限，可用强心针补回）。最稳的是提前备好<b>重生护符（复活项链）</b>：灵子分解器做，3 金块 + 2 噩梦燃料 + 1 红宝石，戴在身上死了原地复活；家里再立一座<b>肉像雕像</b>做双保险。完整配方和材料来源看「复活保命」页。'},
+  {q:'精神值一直掉，人都疯了怎么办？', a:'掉精神元凶：天黑、淋雨、吃生食/怪物肉、待在怪旁边。回法：<b>吃太妃糖/熟食、睡觉、采花（+5/朵）、穿时髦衣服、靠近猪人</b>。影怪打死还掉噩梦燃料，是做魔法装备的材料，疯了也不全是坏事。'},
+  {q:'饥饿掉得飞快，总在找吃的？', a:'前期别吃生浆果硬顶——做<b>烹饪锅</b>是分水岭：一块肉 + 三个浆果 = 肉丸（62.5 饥饿）。中后期靠炖肉汤（150）和培根煎蛋。记住口诀：<b>肉做锅、果做派、蜜做糖</b>。'},
+  {q:'和朋友联机怎么分工最舒服？', a:'经典三人组：<b>后勤</b>（种田、做饭、管家）+ <b>打手</b>（探图、打怪、刷材料）+ <b>基建</b>（建家、移植资源、搞养殖）。角色搭配推荐：沃利做饭、温蒂/女武神打怪、奶奶或伍迪搞资源。'},
+  {q:'新手最容易犯的死法有哪些？', a:'① 天黑没光源被查理打死——火把永远留一组在身上；② 冬天裸奔冻伤；③ 打蜘蛛/蜜蜂不穿甲站撸；④ 吃怪物肉吃到疯；⑤ 巨鹿来了还守着家打，结果家没了人也没了。<b>跑，永远是第一选项。</b>'}
+];
+document.getElementById('mFaqList').innerHTML = M_FAQ.map(function(f){
+  return '<details><summary>' + f.q + '</summary><p>' + f.a + '</p></details>';
+}).join('');
+
+/* ================= Steam 版数据 ================= */
+/* 数值口径：饥饿/生命/精神，保质期天数。来源 DATA.md（Wiki 等核查，2026-11） */
+var S_FOODS = [
+  {n:'肉丸 Meatballs', r:'任意肉类总值 > 0（1 小肉 + 3 浆果即可）；禁树枝', h:62.5, hp:3, san:5, spoil:10, spoilTxt:'10 天', tags:['hunger'], star:true, note:'神菜之王：性价比最高的主食，前期靠它活命'},
+  {n:'肉汤 Meaty Stew', r:'肉类总值 ≥ 3.0（如 3 大肉 + 1 浆果）；禁树枝', h:150, hp:12, san:5, spoil:10, spoilTxt:'10 天', tags:['hunger'], star:true, note:'顶级饱腹，150 饥饿全游戏最高一档'},
+  {n:'蜜汁火腿 Honey Ham', r:'2 肉 + 1 蜂蜜；怪物肉 ≤ 1', h:75, hp:30, san:5, spoil:15, spoilTxt:'15 天', tags:['health','hunger','long'], star:true, note:'回血 30，保质期长，蜂箱量产后主力菜'},
+  {n:'蜜汁卤肉 Honey Nuggets', r:'1 蜂蜜 + 肉类 > 0；肉类 ≤ 1.5', h:37.5, hp:20, san:5, spoil:15, spoilTxt:'15 天', tags:['health','long'], note:'回血 20 的平价版蜜汁火腿'},
+  {n:'培根煎蛋 Bacon and Eggs', r:'肉类 1.5 + 蛋类 2.0（如 1 大肉 + 2 鸟蛋）；禁蔬菜', h:75, hp:20, san:5, spoil:20, spoilTxt:'20 天', tags:['hunger','health','long'], star:true, note:'保质期 20 天，鸟笼量产'},
+  {n:'波兰水饺 Pierogi', r:'蛋 1.0 + 肉 > 0 + 蔬菜 > 0（如 1 蛋 + 1 肉 + 1 胡萝卜 + 1 浆果）', h:37.5, hp:40, san:5, spoil:20, spoilTxt:'20 天', tags:['health','long'], star:true, note:'回血 40，BOSS 战前必备'},
+  {n:'火龙果派 Dragonpie', r:'1 火龙果 + 3 填充（浆果/冰）；禁肉', h:75, hp:40, san:5, spoil:15, spoilTxt:'15 天', tags:['health','hunger','long'], star:true, note:'回血 40，种火龙果后量产'},
+  {n:'华夫饼 Waffles', r:'1 黄油 + 1 浆果 + 蛋 1.0 + 1 填充', h:37.5, hp:60, san:5, spoil:6, spoilTxt:'6 天', tags:['health'], star:true, note:'回血之王：单次回血 60，全游戏锅菜最高'},
+  {n:'曼德拉草汤 Mandrake Soup', r:'1 生曼德拉草 + 3 填充；禁肉', h:150, hp:100, san:5, spoil:6, spoilTxt:'6 天', tags:['hunger','health'], note:'回血 100 但曼德拉草稀有，救命用'},
+  {n:'糖豆 Jellybeans', r:'1 蜂王浆（蜂后掉落）', h:0, hp:122, san:5, spoil:99999, spoilTxt:'永不腐坏', tags:['health','long'], star:true, note:'BOSS 战神药：2 分钟内持续回血 122'},
+  {n:'龙虾正餐 Lobster Dinner', r:'1 活龙虾 + 1 黄油 + 2 树枝', h:37.5, hp:60, san:50, spoil:15, spoilTxt:'15 天', tags:['health','sanity','long'], star:true, note:'三维全满：回血 60 + 回精神 50'},
+  {n:"海鲜牛排 Surf 'n' Turf", r:'肉类 2.5 + 鱼类 1.5；禁冰', h:37.5, hp:60, san:33, spoil:10, spoilTxt:'10 天', tags:['health','sanity'], star:true, note:'回血 60 + 回精神 33，薇克伯顿最爱'},
+  {n:'冰淇淋 Ice Cream', r:'1 冰 + 奶制品 1.0（黄油/电羊奶）+ 甜味剂 1.0（蜂蜜）', h:25, hp:0, san:50, spoil:3, spoilTxt:'3 天', tags:['sanity'], star:true, note:'回精神之王：+50，夏天还降温'},
+  {n:'果冻沙拉 Jelly Salad', r:'2 叶肉 + 甜味剂 2.0（蜂蜜）', h:37.5, hp:0, san:50, spoil:6, spoilTxt:'6 天', tags:['sanity'], star:true, note:'回精神 50，叶肉农场量产'},
+  {n:'火鸡正餐 Turkey Dinner', r:'2 生鸡腿 + 肉 > 0 + 蔬菜/水果 0.5', h:75, hp:20, san:5, spoil:6, spoilTxt:'6 天', tags:['hunger','health'], note:'冬季火鸡量产时做'},
+  {n:'鱼排 Fish Sticks', r:'1 鱼 + 1 树枝 + 2 填充', h:37.5, hp:40, san:5, spoil:10, spoilTxt:'10 天', tags:['health'], note:'回血 40 的钓鱼流主力'},
+  {n:'鳗鱼料理 Unagi', r:'1 鳗鱼 + 1 苔藓/海带 + 2 填充', h:18.75, hp:20, san:5, spoil:10, spoilTxt:'10 天', tags:['health'], note:'鳗鱼稀有，一般不做'},
+  {n:'加州卷 California Roll', r:'1 鱼 + 2 海带叶 + 1 填充', h:37.5, hp:20, san:10, spoil:10, spoilTxt:'10 天', tags:['health'], note:'海上/月岛流，回血 20'},
+  {n:'南瓜饼干 Pumpkin Cookie', r:'1 南瓜 + 甜味剂 2.0', h:37.5, hp:0, san:15, spoil:10, spoilTxt:'10 天', tags:['sanity'], note:'万圣节活动菜，平时一般'},
+  {n:'蝴蝶松饼 Butterfly Muffin', r:'1 蝴蝶翅膀 + 蔬菜 0.5 + 2 填充', h:37.5, hp:20, san:10, spoil:15, spoilTxt:'15 天', tags:['health','long'], note:'回血 20，抓蝴蝶顺手做'},
+  {n:'酿茄子 Stuffed Eggplant', r:'1 茄子 + 蔬菜 0.5 + 2 填充', h:37.5, hp:3, san:5, spoil:15, spoilTxt:'15 天', tags:['long'], note:'农场茄子过剩时做'},
+  {n:'素食堡 Veggie Burger', r:'1 叶肉 + 1 洋葱 + 蔬菜 1.0 + 1 填充', h:37.5, hp:30, san:33, spoil:6, spoilTxt:'6 天', tags:['health','sanity'], note:'回血 30 + 回精神 33，沃姆伍德/素食流'},
+  {n:'辣椒 Spicy Chili', r:'蔬菜 1.5 + 肉 1.5', h:37.5, hp:20, san:0, spoil:10, spoilTxt:'10 天', tags:['health'], note:'农场菜肉混搭'},
+  {n:'玉米饼 Kabobs', r:'肉 > 0 + 1 树枝 + 2 填充', h:37.5, hp:3, san:5, spoil:15, spoilTxt:'15 天', tags:['long'], note:'前期过渡菜'},
+  {n:'芝士蛋糕 Powdercake', r:'1 玉米 + 1 蜂蜜 + 1 树枝', h:0, hp:-3, san:0, spoil:18750, spoilTxt:'18750 天', tags:['long'], note:'永不腐坏，喂鸟换种子/当诱饵，别自己吃'},
+  {n:'果酱 Fist Full of Jam', r:'水果 0.5 + 3 填充；禁肉/蔬菜', h:37.5, hp:3, san:5, spoil:15, spoilTxt:'15 天', tags:['long'], note:'浆果过剩时做'},
+  {n:'太妃糖 Taffy', r:'甜味剂 3.0（蜂蜜×3）；禁肉', h:25, hp:-3, san:15, spoil:15, spoilTxt:'15 天', tags:['sanity','long'], note:'回精神 15，掉血 3，旺达最爱'},
+  {n:'蔬菜杂烩 Ratatouille', r:'蔬菜 0.5 + 3 填充；禁肉/树枝', h:25, hp:3, san:5, spoil:15, spoilTxt:'15 天', tags:['long'], note:'蔬菜过剩时做'},
+  {n:'蘑菇农夫包 Mushy Cake', r:'月亮蘑菇 + 红蘑菇帽 + 蓝蘑菇帽 + 绿蘑菇帽（各 1）', h:25, hp:0, san:10, spoil:15, spoilTxt:'15 天', tags:['long'], note:'洞穴蘑菇流'},
+  {n:'怪物千层面 Monster Lasagna', r:'怪物食物总值 ≥ 2.0', h:37.5, hp:-20, san:-20, spoil:6, spoilTxt:'6 天', tags:[], note:'掉血掉精神，别吃；喂猪人/扔掉'},
+  {n:'水果拼盘 Fruit Medley', r:'水果 1.5 + 1 填充；禁肉/蔬菜', h:25, hp:3, san:5, spoil:15, spoilTxt:'15 天', tags:['long'], note:'水果过剩时做'},
+  {n:'青蛙三明治 Froggle Bunwich', r:'1 青蛙腿 + 1 蔬菜 + 2 填充', h:37.5, hp:20, san:5, spoil:15, spoilTxt:'15 天', tags:['health','long'], note:'池塘青蛙流，回血 20'},
+  {n:'芦笋汤 Asparagus Soup', r:'1 芦笋 + 1 蔬菜 + 2 填充', h:18.75, hp:20, san:5, spoil:10, spoilTxt:'10 天', tags:['health'], note:'农场芦笋专属'},
+  {n:'鲜花沙拉 Flower Salad', r:'1 仙人掌花 + 蔬菜 0.5 + 2 填充', h:12.5, hp:40, san:5, spoil:6, spoilTxt:'6 天', tags:['health'], note:'回血 40，夏天仙人掌花限定'},
+  {n:'西瓜冰棍 Melonsicle', r:'1 生西瓜 + 1 冰 + 1 树枝', h:12.5, hp:3, san:20, spoil:3, spoilTxt:'3 天', tags:['sanity'], note:'夏天解暑 + 回精神'},
+  {n:'香蕉冰棍 Banana Pop', r:'1 香蕉 + 1 冰 + 1 树枝', h:12.5, hp:0, san:33, spoil:3, spoilTxt:'3 天', tags:['sanity'], note:'回精神 33，月岛香蕉树限定（数值仅单源核实）'},
+  {n:'失败料理 Wet Goop', r:'配方不匹配任意菜谱', h:0, hp:0, san:0, spoil:6, spoilTxt:'6 天', tags:[], note:'什么都不回，喂猪/扔掉'}
+];
+foodModule({data:S_FOODS, rankId:'sFoodRank', qId:'sFoodQ', filtersId:'sFoodFilters', sortsId:'sFoodSorts', tableId:'sFoodTable', spoil:true});
+
+var S_CHARS = [
+  {n:'威尔逊 Wilson', role:'科学家', hp:'150', hu:'150', san:'200', d:'easy', dt:'✅ 最适合新手', tags:['easy'], desc:'无短板，留胡子冬天保暖。有技能树可点。'},
+  {n:'薇洛 Willow', role:'纵火狂', hp:'150', hu:'150', san:'120', d:'easy', dt:'✅ 较适合', tags:['easy'], desc:'免疫火焰伤害，自带打火机，精神上限低。'},
+  {n:'沃尔夫冈 Wolfgang', role:'大力士', hp:'200', hu:'300', san:'200', d:'easy', dt:'✅ 适合（能吃就行）', tags:['easy'], desc:'吃饱变壮伤害 ×2，饿肚子变弱；饥饿 300 掉得快。DST 生命上限固定 200，不随饱腹变化。'},
+  {n:'温蒂 Wendy', role:'召唤流', hp:'150', hu:'150', san:'200', d:'easy', dt:'✅ 适合', tags:['easy'], desc:'召唤亡魂妹妹阿比盖尔帮忙打架，黑暗中不掉精神。'},
+  {n:'薇诺娜 Winona', role:'工程师', hp:'150', hu:'150', san:'200', d:'easy', dt:'✅ 适合', tags:['easy'], desc:'造发电机/聚光灯/弹射器，挨饿时手速快。'},
+  {n:'伍迪 Woodie', role:'伐木工', hp:'150', hu:'150', san:'200', d:'easy', dt:'✅ 较适合', tags:['easy'], desc:'变身海狸/驼鹿/大雁三种形态，砍树快。'},
+  {n:'薇格弗德 Wigfrid', role:'女武神', hp:'200', hu:'120', san:'120', d:'easy', dt:'✅ 适合战斗型新手', tags:['easy'], desc:'只吃肉，打怪回血回精神，饥饿上限低。'},
+  {n:'沃特 Wurt', role:'鱼人', hp:'150', hu:'200', san:'150', d:'mid', dt:'⚠️ 中等', tags:['mid'], desc:'吃素、造鱼人屋养鱼人军团；鱼人王在位时 250 / 250 / 200。付费/编织解锁角色之一。'},
+  {n:'沃尔特 Walter', role:'童子军', hp:'130', hu:'110', san:'200', d:'mid', dt:'⚠️ 中等', tags:['mid'], desc:'弹弓远程打怪 + 狗狗沃比驮东西，怕蜜蜂、掉血掉精神多。'},
+  {n:'沃姆伍德 Wormwood', role:'植物人', hp:'150', hu:'150', san:'200', d:'mid', dt:'⚠️ 中等', tags:['mid'], desc:'吃东西不回血，靠肥料/治疗回血，能种植物加速生长。'},
+  {n:'韦伯 Webber', role:'蜘蛛人', hp:'175', hu:'175', san:'100', d:'mid', dt:'⚠️ 中等', tags:['mid'], desc:'和蜘蛛做朋友、吃怪物肉不掉精神，精神上限低。'},
+  {n:'沃利 Warly', role:'大厨', hp:'150', hu:'250', san:'200', d:'hard', dt:'❌ 不适合新手', tags:['hard'], desc:'自带便携锅/调料站，只能吃锅菜，饥饿掉得快。便携锅专属菜见食谱页。'},
+  {n:'薇克伯顿 Wickerbottom', role:'图书管理员', hp:'125', hu:'150', san:'250', d:'hard', dt:'❌ 不适合新手', tags:['hard'], desc:'造书施法（催熟/召唤触手/灭火），不能睡觉，讨厌变质食物。注意 DST 是 125 生命（单机版是 150，别记混）。'},
+  {n:'WX-78', role:'机器人', hp:'125（基础）', hu:'150（基础）', san:'150（基础）', d:'hard', dt:'❌ 不适合新手', tags:['hard'], desc:'吃齿轮升上限，电路满级可达 400 / 300 / 300；被雷劈充电、怕水。'},
+  {n:'麦斯威尔 Maxwell', role:'影魔', hp:'75', hu:'150', san:'200', d:'hard', dt:'❌ 不适合新手', tags:['hard'], desc:'生命只有 75，召唤影子工人/战士，精神回复快。'},
+  {n:'沃拓克斯 Wortox', role:'恶魔', hp:'200', hu:'175', san:'150', d:'hard', dt:'❌ 不适合新手', tags:['hard'], desc:'吃灵魂回饥饿、短距传送，怪物掉精神光环减半。付费解锁。'},
+  {n:'旺达 Wanda', role:'时间管理者', hp:'—（年龄条）', hu:'175', san:'200', d:'hard', dt:'❌ 不适合新手', tags:['hard'], desc:'没有生命值，用年龄条代替；怀表回溯时间/复活，越老越脆弱。付费解锁。'},
+  {n:'韦斯 Wes', role:'哑剧小丑', hp:'75', hu:'75', san:'75', d:'hard', dt:'❌ 挑战专用', tags:['hard'], desc:'三维全是 75，纯挑战角色。'}
+];
+var sCharFilter = 'all';
+function renderSChars(){
+  var list = S_CHARS.filter(function(c){ return sCharFilter === 'all' || c.tags.indexOf(sCharFilter) >= 0; });
+  document.getElementById('sCharGrid').innerHTML = list.map(function(c){
+    return '<div class="card char"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>' + c.n + '</h3><span class="diff ' + c.d + '">' + c.dt + '</span></div>' +
+      '<div class="role">' + c.role + ' · 有技能树</div>' +
+      '<div class="stats"><span>生命 <b>' + c.hp + '</b></span><span>饥饿 <b>' + c.hu + '</b></span><span>精神 <b>' + c.san + '</b></span></div>' +
+      '<p>' + c.desc + '</p></div>';
+  }).join('') || '<div class="card empty">这个分类下暂无角色。</div>';
+}
+document.querySelectorAll('#sCharFilters .chip').forEach(function(c){
+  c.addEventListener('click', function(){
+    document.querySelectorAll('#sCharFilters .chip').forEach(function(x){ x.classList.remove('on'); });
+    c.classList.add('on'); sCharFilter = c.dataset.f; renderSChars();
+  });
+});
+renderSChars();
+
+/* ---- 工具与科技 ---- */
+function tbl(cols, rows){
+  var h = '<table><thead><tr>' + cols.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+  rows.forEach(function(r){
+    h += '<tr>' + r.map(function(cell, i){ return '<td' + (i>0 ? ' data-l="' + cols[i] + '"' : '') + '>' + cell + '</td>'; }).join('') + '</tr>';
+  });
+  return h + '</tbody></table>';
+}
+var S_TOOLS_HTML = '';
+S_TOOLS_HTML += '<div class="card phase"><h3>🔬 科技站</h3>' + tbl(['科技站','配方','作用'], [
+  ['科学机器 Science Machine','1 金块 + 4 木头 + 4 石头','解锁一本科技（基础工具、烹饪锅、农场等）'],
+  ['炼金引擎 Alchemy Engine','4 木板 + 2 石砖 + 6 金块','解锁二本科技（冰箱、避雷针、暗影装备前置等）'],
+  ['灵子分解器 Prestihatitator','4 活兔子 + 4 木板 + 1 高礼帽（高礼帽 = 6 蜘蛛丝）','解锁魔法一本（肉像、生命护符、传送法杖等）'],
+  ['暗影操纵器 Shadow Manipulator','3 活木 + 7 噩梦燃料 + 1 紫宝石','解锁魔法二本（暗影剑/甲、噩梦燃料合成等）'],
+  ['制图桌 Cartographer\'s Desk','1 木板 + 1 纸莎草 + 1 羽毛笔','制作地图卷轴，队友共享地图（联机专属，手游版没有）'],
+  ['月石/天体祭坛线','月亮法杖 / 天体祭坛等','后期科技线，见 BOSS 与洞穴部分']
+]) + '</div>';
+S_TOOLS_HTML += '<div class="card phase"><h3>🪓 工具</h3>' + tbl(['工具','配方','用途'], [
+  ['斧头 Axe','1 树枝 + 1 燧石','砍树'],
+  ['金斧头 Luxury Axe','2 金块 + 1 斧头','砍树更快更耐用'],
+  ['镐子 Pickaxe','2 树枝 + 2 燧石','采矿、敲碎石头/墓碑'],
+  ['金镐 Opulent Pickaxe','2 金块 + 1 镐子','采矿更快'],
+  ['铲子 Shovel','2 树枝 + 2 燧石','挖草/树苗/浆果丛移植'],
+  ['金铲 Regal Shovel','2 金块 + 1 铲子','移植更快'],
+  ['锤子 Hammer','3 树枝 + 3 石头 + 2 绳子','拆建筑、敲猪屋/兔人房'],
+  ['草叉 Pitchfork','2 树枝 + 2 燧石','挖地皮、铺路'],
+  ['剃刀 Razor','2 树枝','夜里给睡着的牛剃毛（3 牛毛/头），也可刮胡子'],
+  ['捕虫网 Bug Net','4 树枝 + 2 绳子 + 1 蜘蛛丝','抓蝴蝶/蜜蜂/萤火虫'],
+  ['渔竿 Fishing Rod','2 树枝 + 2 蜘蛛丝','池塘/海上钓鱼'],
+  ['园艺锄 Garden Hoe','2 树枝 + 2 燧石','翻土做农田'],
+  ['浇水壶 Watering Can','1 木板 + 1 绳子','给农作物浇水']
+]) + '</div>';
+S_TOOLS_HTML += '<div class="grid c2"><div class="card phase"><h3>⚔️ 武器</h3>' + tbl(['武器','配方/来源','伤害 / 用途'], [
+  ['长矛 Spear','2 树枝 + 1 绳子 + 1 燧石','34，前期主力武器'],
+  ['火腿棒 Ham Bat','1 猪皮 + 2 大肉 + 2 树枝','59，保质期 10 天，打 BOSS 常用'],
+  ['触手尖刺 Tentacle Spike','掉落（沼泽触手 50%）','51，前期神器'],
+  ['暗影剑 Dark Sword','5 噩梦燃料 + 1 活木（暗影操纵器）','68，全游戏最高普攻，但掉精神'],
+  ['回旋镖 Boomerang','1 木板 + 1 蜘蛛丝 + 1 木炭','27.2，远程，需接住否则伤自己'],
+  ['吹箭 Blow Dart','1 切割芦苇 + 1 牙齿 + 1 羽毛','100，远程一次性'],
+  ['冰杖 Ice Staff','1 长矛 + 2 蓝宝石（灵子分解器）','冻住敌人 15 秒'],
+  ['火杖 Fire Staff','1 长矛 + 2 红宝石（灵子分解器）','点燃目标'],
+  ['眠锤 Pan Flute','1 曼德拉草 + 5 切割芦苇 + 1 绳子','吹奏催眠周围生物'],
+  ['晨星 Morning Star','1 触手尖刺 + 2 电羊角 + 2 电子元件','72.2，带电击，雨天伤害翻倍'],
+  ['亮茄剑 Glass Cutter','3 亮茄 + 2 月亮碎片','68，对月亮生物伤害 ×2']
+]) + '</div>';
+S_TOOLS_HTML += '<div class="card phase"><h3>🛡️ 防具</h3>' + tbl(['防具','配方','防护 / 用途'], [
+  ['木甲 Log Suit','8 木头 + 2 绳子','80% 减伤，450 耐久，前期必备'],
+  ['大理石甲 Marble Suit','6 大理石 + 2 绳子','95% 减伤但减速 30%'],
+  ['草甲 Grass Suit','10 干草 + 2 绳子','60% 减伤，一次性过渡'],
+  ['橄榄球头盔 Football Helmet','1 猪皮 + 1 绳子','80% 减伤，450 耐久，打 BOSS 标配'],
+  ['夜甲 Night Armor','5 噩梦燃料 + 1 活木（暗影操纵器）','95% 减伤，被打掉精神'],
+  ['暗影甲 Shadow Armor','8 噩梦燃料 + 1 活木 + 1 骨头碎片','95% 减伤 + 隐身效果（配方为常用说法，未二次核实）'],
+  ['鳞甲 Scale Mail','1 龙鳞 + 4 骨头碎片','70% 减伤 + 防火，打龙蝇出'],
+  ['眼睛伞 Eyebrella','1 鹿角 + 3 骨头碎片 + 15 蜘蛛丝','100% 防雨 + 夏天降温，鹿鸭掉落材料'],
+  ['蜂后头盔','由蜂王冠制作','80% 减伤 + 免疫蜜蜂仇恨（精确配方未核实）']
+]) + '</div></div>';
+S_TOOLS_HTML += '<div class="grid c2"><div class="card phase"><h3>🔦 照明</h3>' + tbl(['物品','配方','用途'], [
+  ['火把 Torch','2 树枝 + 1 干草','手持照明，夜里保命'],
+  ['提灯 Lantern','3 树枝 + 2 绳子 + 2 荧光花瓣','可放置/手持的长效光源'],
+  ['矿工帽 Miner Hat','1 草帽 + 1 萤火虫 + 1 金块','戴头上解放双手，洞穴必备'],
+  ['营火 Campfire','3 干草 + 2 木头','基础光源 + 烤食物'],
+  ['石火坑 Fire Pit','12 石头 + 2 木头','永久火坑，防野火蔓延'],
+  ['南瓜灯 Pumpkin Lantern','1 南瓜 + 1 萤火虫','万圣节光源'],
+  ['暖石 Thermal Stone','10 石头 + 1 镐子 + 3 燧石','冬天烤热/夏天冻凉随身带']
+]) + '</div>';
+S_TOOLS_HTML += '<div class="card phase"><h3>🌡️ 保暖 / 降温 / 防雨</h3>' + tbl(['物品','配方','用途'], [
+  ['冬季帽 Winter Hat','4 蜘蛛丝 + 4 牛毛','保暖 120，冬天必备'],
+  ['牛毛帽 Beefalo Hat','8 牛毛 + 1 牛角','保暖 240，最强保暖帽'],
+  ['西瓜帽 Watermelon Hat','1 西瓜 + 3 树枝 + 1 绳子','夏天降温'],
+  ['冰火堆 Endothermic Fire','2 硝石 + 3 干草 + 1 木头','夏天降温火堆'],
+  ['遮阳棚 Siesta Lean-to','3 干草 + 2 树枝 + 1 绳子','夏天午睡降温 + 回精神'],
+  ['雨帽 Rain Hat','2 绳子 + 2 切割芦苇','防雨 70%'],
+  ['雨伞 Umbrella','6 猪皮 + 1 骨头碎片','防雨 100%（配方待二次核实）'],
+  ['雨衣 Rain Coat','2 触手皮 + 2 骨头碎片','防雨 100%（配方待二次核实）']
+]) + '</div></div>';
+S_TOOLS_HTML += '<div class="card phase"><h3>🏠 其他关键建筑 / 物品</h3><ul class="todo">' +
+  ['<b>背包</b>：4 干草 + 4 树枝','<b>猪皮包</b>：4 猪皮 + 2 蜘蛛丝 + 2 绳子','<b>冰箱</b>：2 金块 + 1 石砖 + 1 齿轮，食物保鲜','<b>晒肉架</b>：3 绳子 + 3 树枝 + 2 木炭','<b>避雷针</b>：3 金块 + 1 石砖','<b>帐篷</b>：6 蜘蛛丝 + 4 树枝 + 3 绳子','<b>睡袋</b>：1 干草 + 1 绳子','<b>鸟笼</b>：6 金块 + 2 纸莎草 + 2 种子','<b>蜂箱</b>：1 蜂巢 + 4 木板 + 2 蜜蜂','<b>农场</b>：园艺锄 + 铲子 + 种子 + 浇水壶','<b>传送法杖</b>：2 活木 + 4 噩梦燃料 + 2 紫宝石，用一次扣 50 精神，一根 5 次','<b>传送焦点</b>：4 噩梦燃料 + 4 活木 + 8 金块，再插 3 颗紫宝石激活；法杖点自己传回焦点'].map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul></div>';
+document.getElementById('sToolsBody').innerHTML = S_TOOLS_HTML;
+
+/* ---- Steam 四季表 ---- */
+document.getElementById('sSeasonTable').innerHTML = '<div class="card phase"><h3>四季生存要点（Steam版）</h3>' + tbl(['季节','天数','主要威胁','必备装备 / 注意事项'], [
+  ['🍂 秋 Autumn','20 天（第 1–20 天）','熊獾（第 30 天左右来，秋末预警）；桦树精偶发','长矛 + 木甲、科学机器、烹饪锅。开局黄金期：疯狂攒资源、探图、建基地；第 20 天前备好过冬物资'],
+  ['❄️ 冬 Winter','15 天（第 21–35 天）','严寒（体温掉血）、巨鹿（第 30 天左右来拆家）、企鹅','冬季帽/牛毛帽、暖石、石火坑、火把。暖石烤热随身带；巨鹿来时引开；冰川可挖冰'],
+  ['🌸 春 Spring','20 天（第 36–55 天）','鹿鸭、暴雨（潮湿度掉精神/工具打滑）、青蛙雨、蜜蜂发狂','雨伞/雨帽/眼睛伞。雨季别穿木甲（潮湿加速腐坏）；青蛙雨躲室内；蜂箱春天多产蜜'],
+  ['☀️ 夏 Summer','15 天（第 56–70 天）','过热（中暑掉血）、野火（基地自燃）、蚁狮（沙漠绿洲）','西瓜帽/冰火堆、冻凉的暖石、硝石、灭火器。基地周围铺石地防火；蚁狮先喂冰暖石才能打']
+]) + '</div>';
+
+/* ---- Steam BOSS ---- */
+var S_BOSS = [
+  {n:'巨鹿 Deerclops', hp:'4000', w:'冬季第 30 天左右', drop:'8 大肉 + 鹿眼球 + 雕塑草图', tip:'引到树林让树精帮忙，或火腿棒 + 木甲硬刚，躲开冰冻攻击'},
+  {n:'熊獾 Bearger', hp:'6000', w:'秋季第 30 天左右', drop:'8 大肉 + 熊皮 + 雕塑草图', tip:'别让它拍坏基地，引到空地打；它会吃蜂蜜/浆果，可拿食物引开'},
+  {n:'鹿鸭 Moose/Goose', hp:'6000', w:'春季', drop:'6 大肉 + 2 鸡腿 + 3–5 鹿茸', tip:'先清小鸭子，再打本体；它会下蛋，别踩蛋'},
+  {n:'蚁狮 Antlion', hp:'6000', w:'夏季沙漠绿洲', drop:'传送塔蓝图 + 懒人传送者蓝图 + 4 大肉 + 沙漠石', tip:'先喂冰暖石（降温）再打，躲地刺'},
+  {n:'蜂后 Bee Queen', hp:'22500', w:'敲碎巨型蜂巢召唤', drop:'蜂王冠 + 6 蜂王浆 + 捆绑包装蓝图 + 2 蜂巢', tip:'兔人/猪人帮打，躲尖叫召唤的小蜜蜂，糖豆续命'},
+  {n:'龙蝇 Dragonfly', hp:'27500', w:'沙漠熔岩池', drop:'鳞片 + 宝石 + 龙鳞火炉蓝图 + 6 大肉', tip:'5 秒内打 1250+ 伤害可眩晕 10 秒；灭火器降温，火墙堵路'},
+  {n:'毒菌蟾蜍 Toadstool', hp:'52500', w:'洞穴蘑菇林', drop:'炽菇灯蓝图 + 红蘑菇帽蓝图 + 蘑菇皮 + 12 大肉', tip:'洞穴 BOSS，带足回血，躲孢子云和跳跃攻击'},
+  {n:'悲惨的毒菌蟾蜍 Misery Toadstool', hp:'99999 ⚠️有争议（一说 65750）', w:'毒菌蟾蜍二阶段', drop:'同毒菌蟾蜍 + 更多蘑菇皮', tip:'毒菌蟾蜍的强化版，血量极高，组队打'},
+  {n:'远古守护者 Ancient Guardian', hp:'10000', w:'洞穴遗迹', drop:'8 大肉 + 犀牛角 + 华丽箱子 + 棋子雕塑草图', tip:'遗迹 BOSS，冲撞攻击，绕柱子躲'},
+  {n:'远古织影者 Ancient Fuelweaver', hp:'16000', w:'遗迹远古祭坛召唤', drop:'远古钥匙 + 暗影之心等', tip:'终局 BOSS，会召唤织影，带足噩梦燃料和回血'},
+  {n:'天体冠军 Celestial Champion', hp:'10000 / 13000 / 22500（三阶段）', w:'月亮码头事件', drop:'天体祭坛相关 + 启迪之冠', tip:'三阶段，月岛事件线终局 BOSS'},
+  {n:'克劳斯 Klaus', hp:'10000（锁链）/ 5000（脱链）；狂暴 ×2.744', w:'冬季：鹿角插入战利品储藏处召唤', drop:'木炭 + 怪物肉 + 雄鹿角 + 克劳斯雕塑草图', tip:'别杀宝石鹿（会狂暴），先杀克劳斯再开箱；两阶段'},
+  {n:'树精 Treeguard', hp:'2100 / 3000 / 3750（短/普通/高大）', w:'砍树过多召唤', drop:'活木 + 怪物肉', tip:'引到其他生物处借刀杀人，或放风筝打'},
+  {n:'蜘蛛女王 Spider Queen', hp:'2500', w:'蜘蛛巢升到 3 级', drop:'蜘蛛巢 + 蜘蛛丝 + 怪物肉', tip:'别在巢边打，先清小蜘蛛'},
+  {n:'恐怖双子 Twins of Terror', hp:'各 10000', w:'万圣节活动/召唤', drop:'眼球炮塔蓝图等', tip:'双 BOSS，集火一个'},
+  {n:'暗影生物 Shadow Creatures', hp:'爬行暗影 100 / 恐怖之喙 300', w:'精神过低时刷出', drop:'噩梦燃料', tip:'精神低于 40% 刷怪，打死掉噩梦燃料（做复活项链的材料）'}
+];
+document.getElementById('sBossTable').innerHTML = tbl(['BOSS','血量','出现条件','掉落 / 打法要点'],
+  S_BOSS.map(function(b){ return [b.n, b.hp, b.w, b.drop + '｜' + b.tip]; }));
+
+/* ---- Steam 开局 ---- */
+var S_ROUTE = [
+  {t:'第 1 天', items:['沿路捡燧石、干草、树枝、浆果；做斧头 + 镐子；天黑前做火把/营火；别离出生点太远']},
+  {t:'第 2 天', items:['继续探图找金矿（岩石地）；挖金子做科学机器；找猪村/牛群/兔子洞位置记下来']},
+  {t:'第 3 天', items:['做科学机器，解锁背包、长矛、烹饪锅；做铲子移植浆果丛/草丛/树苗到基地附近']},
+  {t:'第 4 天', items:['选基地：开阔草原，靠近兔子洞 + 牛群 + 猪村，远离沼泽和蜘蛛巢；铺石火坑']},
+  {t:'第 5 天', items:['做烹饪锅 + 晒肉架；做木甲 + 长矛；开始囤肉丸（1 肉 + 3 浆果）']},
+  {t:'第 6 天', items:['做冰箱（需齿轮：发条怪物掉落）或先做箱子囤货；抓兔子/钓鱼补充食物']},
+  {t:'第 7 天', items:['做炼金引擎（二本）；解锁农场、蜂箱、避雷针；开始种田']},
+  {t:'第 8 天', items:['探洞穴入口位置；囤木头/石头/金子；做暖石和冬季帽材料（牛毛夜里剃）']},
+  {t:'第 9 天', items:['做鸟笼（抓鸟换蛋做培根煎蛋）；囤干草/木头过冬；修基地围墙']},
+  {t:'第 10 天', items:['检查过冬清单：暖石 ✓、冬季帽 ✓、石火坑 ✓、食物 20+ 肉丸 ✓、木甲长矛 ✓；继续探图找齿轮和猪王']}
+];
+document.getElementById('sRouteList').innerHTML = S_ROUTE.map(function(p){
+  return '<div class="card phase"><h3><span>' + p.t + '</span></h3><ul class="todo">' +
+    p.items.map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul></div>';
+}).join('');
+
+/* ---- Steam 复活表 ---- */
+document.getElementById('sReviveTable').innerHTML = '<div class="card phase"><h3>复活方式（Steam版）</h3>' + tbl(['方式','配方 / 条件','代价'], [
+  ['告密的心脏 Telltale Heart','3 蜘蛛丝 + 1 蜘蛛腺体（科学机器）','队友对着鬼魂使用；制作者扣 40 点生命上限（可用强心针恢复）'],
+  ['肉像 Meat Effigy','4 大肉 + 4 胡须 + 1 紫宝石（灵子分解器）','死后自动在肉像处复活；扣 30 点生命上限'],
+  ['试金石 Touch Stone','地图生成，野外随机','走过去激活，死后在此复活；扣 25% 生命上限'],
+  ['绚丽之门 Florid Postern','地图出生点传送门','鬼魂状态下点门复活；扣 25% 生命上限'],
+  ['生命护符 Life Giving Amulet（复活项链）','3 金块 + 2 噩梦燃料 + 1 红宝石（灵子分解器）','戴着它死亡时原地复活，周围怪物睡着；平时戴着会把饥饿转生命，别常戴'],
+  ['旺达的二次机会怀表','旺达专属','旺达用怀表复活自己']
+]) + '</div>';
+</script>
+</body>
+</html>
