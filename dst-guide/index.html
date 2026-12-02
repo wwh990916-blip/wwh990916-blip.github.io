@@ -243,7 +243,7 @@ details p b{color:var(--ink)}
   <div class="gsearch" id="gsM">
     <div class="gs-head">🔍 全局搜索</div>
     <div class="gs-box"><input type="search" id="mGsQ" placeholder="搜菜名、食材、角色、工具、BOSS…试试「蜂蜜」「fm」「水饺」" autocomplete="off" enterkeyhint="search"><button class="gs-clear" id="mGsClear" aria-label="清空搜索">✕</button></div>
-    <div class="gs-hot"><span>热门：</span><button class="gs-hotb" data-q="蜂蜜">蜂蜜</button><button class="gs-hotb" data-q="肉丸">肉丸</button><button class="gs-hotb" data-q="水饺">水饺</button><button class="gs-hotb" data-q="重生护符">重生护符</button><button class="gs-hotb" data-q="威尔逊">威尔逊</button><button class="gs-hotb" data-q="巨鹿">巨鹿</button><button class="gs-hotb" data-q="长矛">长矛</button><button class="gs-hotb" data-q="噩梦燃料">噩梦燃料</button><button class="gs-hotb" data-q="恶魔之花">恶魔之花</button><button class="gs-hotb" data-q="象鼻">象鼻</button><button class="gs-hotb" data-q="驯兽">驯兽</button><button class="gs-hotb" data-q="曼德拉草">曼德拉草</button><button class="gs-hotb" data-q="歌剧魅影">歌剧魅影</button><button class="gs-hotb" data-q="迪追舞步">迪追舞步</button></div>
+    <div class="gs-hot"><span>热门：</span><button class="gs-hotb" data-q="蜂蜜">蜂蜜</button><button class="gs-hotb" data-q="肉丸">肉丸</button><button class="gs-hotb" data-q="水饺">水饺</button><button class="gs-hotb" data-q="重生护符">重生护符</button><button class="gs-hotb" data-q="威尔逊">威尔逊</button><button class="gs-hotb" data-q="巨鹿">巨鹿</button><button class="gs-hotb" data-q="长矛">长矛</button><button class="gs-hotb" data-q="噩梦燃料">噩梦燃料</button><button class="gs-hotb" data-q="恶魔之花">恶魔之花</button><button class="gs-hotb" data-q="象鼻">象鼻</button><button class="gs-hotb" data-q="驯兽">驯兽</button><button class="gs-hotb" data-q="曼德拉草">曼德拉草</button><button class="gs-hotb" data-q="歌剧魅影">歌剧魅影</button><button class="gs-hotb" data-q="迪追舞步">迪追舞步</button><button class="gs-hotb" data-q="海钓">海钓</button><button class="gs-hotb" data-q="船">船</button></div>
     <div class="gs-results" id="mGsRes" hidden></div>
   </div>
   <nav class="nav"><div class="nav-in" data-nav="m">
@@ -416,6 +416,25 @@ details p b{color:var(--ink)}
         <li><b>小提示</b>：喂给背包里的小动物也能触发催眠</li>
       </ul>
     </div>
+    <div class="card phase">
+      <h3>⛵ 航海（智囊团）</h3>
+      <ul class="todo">
+        <li><b>智囊团（解锁航海）</b>：先在科技栏造<b>智囊团</b>（4 木板），靠近智囊团就能做航海物品</li>
+        <li><b>船的套件（都在智囊团附近做）</b>：船套件、桅杆套件、舵轮套件、锚套件、桨、船只补丁、甲板照明灯、避雷导线</li>
+        <li><b>组装顺序</b>：船套件放海上成船身 → 装锚套件（抛锚固定船）→ 装舵轮套件（控方向）→ 装桅杆套件（帆加速，越多越快，建议 2 个，最多 3 个）→ 甲板照明灯和避雷导线装在桅杆上</li>
+        <li><b>航行</b>：上船、扬帆、收锚出发；舵轮只能一定程度控向，风向也影响方向；别进礁石区，船破了及时用船补丁修，不然船毁人亡</li>
+        <li><b>靠岸四步</b>：先抛锚 → 等船靠近岸边 → 转向使帆朝海 → 下帆；不按这四步容易撞岸沉船。桨只在靠岸时用，航行不用</li>
+      </ul>
+    </div>
+    <div class="card phase">
+      <h3>🎣 海钓（海钓竿）</h3>
+      <ul class="todo">
+        <li><b>海钓竿</b>：钓鱼是航海系统的一部分；造了智囊团解锁航海后，再造<b>钓鱼容具</b>解锁钓鱼系统，得到海钓竿。普通鱼竿只能钓池塘，海里必须用海钓竿</li>
+        <li><b>海钓竿的两个槽</b>：有鱼饵和鱼鳔两个槽，右键点开把东西拖进去</li>
+        <li><b>鱼饵怎么选</b>：大部分食物都能当鱼饵，特定鱼要特定饵，好饵多用蘑菇（蘑菇农场：2 活木 + 粪便 + 腐烂植物）</li>
+        <li><b>钓鱼容具（配方待核对）</b>：老版本攻略配方是浮木桩 + 电子元件 + 狗牙，这条标<b>待游戏内核对</b></li>
+      </ul>
+    </div>
     <div class="diffbox"><b>传送锚点（手游版）：</b>新家园地图上的传送锚点是<b>固定位置</b>的，走过去解锁后使用——位置是世界生成时定好的，不能自己想插哪插哪。Steam 版另有自造的传送法杖 + 传送焦点；那套在手游版是否存在未核实，以游戏内为准。</div>
   </section>
 
@@ -524,7 +543,7 @@ details p b{color:var(--ink)}
   <div class="gsearch" id="gsS">
     <div class="gs-head">🔍 全局搜索</div>
     <div class="gs-box"><input type="search" id="sGsQ" placeholder="搜菜名、食材、角色、工具、BOSS…试试「蜂蜜」「fm」「水饺」" autocomplete="off" enterkeyhint="search"><button class="gs-clear" id="sGsClear" aria-label="清空搜索">✕</button></div>
-    <div class="gs-hot"><span>热门：</span><button class="gs-hotb" data-q="蜂蜜">蜂蜜</button><button class="gs-hotb" data-q="波兰水饺">波兰水饺</button><button class="gs-hotb" data-q="华夫饼">华夫饼</button><button class="gs-hotb" data-q="糖豆">糖豆</button><button class="gs-hotb" data-q="传送法杖">传送法杖</button><button class="gs-hotb" data-q="暗影剑">暗影剑</button><button class="gs-hotb" data-q="蜂后">蜂后</button><button class="gs-hotb" data-q="沃利">沃利</button><button class="gs-hotb" data-q="噩梦燃料">噩梦燃料</button><button class="gs-hotb" data-q="象鼻">象鼻</button><button class="gs-hotb" data-q="驯兽">驯兽</button><button class="gs-hotb" data-q="曼德拉草">曼德拉草</button></div>
+    <div class="gs-hot"><span>热门：</span><button class="gs-hotb" data-q="蜂蜜">蜂蜜</button><button class="gs-hotb" data-q="波兰水饺">波兰水饺</button><button class="gs-hotb" data-q="华夫饼">华夫饼</button><button class="gs-hotb" data-q="糖豆">糖豆</button><button class="gs-hotb" data-q="传送法杖">传送法杖</button><button class="gs-hotb" data-q="暗影剑">暗影剑</button><button class="gs-hotb" data-q="蜂后">蜂后</button><button class="gs-hotb" data-q="沃利">沃利</button><button class="gs-hotb" data-q="噩梦燃料">噩梦燃料</button><button class="gs-hotb" data-q="象鼻">象鼻</button><button class="gs-hotb" data-q="驯兽">驯兽</button><button class="gs-hotb" data-q="曼德拉草">曼德拉草</button><button class="gs-hotb" data-q="海钓">海钓</button><button class="gs-hotb" data-q="船">船</button></div>
     <div class="gs-results" id="sGsRes" hidden></div>
   </div>
   <nav class="nav"><div class="nav-in" data-nav="s">
@@ -1169,6 +1188,12 @@ S_TOOLS_HTML += '<div class="card phase"><h3>🌱 曼德拉草</h3><ul class="to
   ['<b>曼德拉草（稀有被动生物）</b>：同样稀有，全图只有 2–5 只，长在草地。生吃回 60 生命 + 75 饥饿，烤熟吃回 100 生命 + 150 饥饿，生、熟都不会腐坏；吃或烤都会让周围生物和玩家睡着（联机版睡 10 秒，范围 15 米，烤熟吃 25 米）',
    '<b>排箫 Pan Flute</b>：5 割下的芦苇 + 1 曼德拉草 + 1 绳子（炼金引擎），10 次耐久；吹奏催眠周围生物，BOSS 也能睡',
    '<b>曼德拉草汤</b>：锅里 1 曼德拉草 + 3 个填充物，配方与数值以食谱表「曼德拉草汤 Mandrake Soup」那一行为准'].map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul></div>';
+S_TOOLS_HTML += '<div class="card phase"><h3>🎣 海钓（海钓竿）与航行要点</h3><ul class="todo">' +
+  ['<b>航行要点</b>：舵轮控所有桅杆的推力方向；撞礁石、海岸、盐柱会破船漏水（小漏 -0.5/秒，大漏 -1/秒），船补丁/木板可修；血归零船沉人淹死。船、桅杆、锚、舵轮等航海装备的配方见上方「⛵ 航海装备」卡（智囊团/思索者旁制作）',
+   '<b>海钓竿 Sea Fishing Rod</b>：1 木板 + 3 蜘蛛丝（科学机器）；只能钓海鱼，不能钓池塘鱼',
+   '<b>浮标与鱼饵（海钓竿两个槽）</b>：浮标加射程和准度（如树枝），鱼饵加引鱼速度（浆果/种子）。高级浮标和鱼饵要先造钓鱼容具（1 浮木 + 1 骨头碎片 + 1 电子元件，智囊团）',
+   '<b>海钓钓法</b>：找海岸边海里鱼群的黑影，往影子附近抛竿，等鱼咬钩再收线；竿子翘得高、人物挣扎时停手，不然断线；竿子低时一直收线',
+   '<b>普通鱼竿与海洋拖网</b>：普通鱼竿（2 树枝 + 2 蜘蛛丝，科学机器）只能钓池塘鱼；海上拖网船（海洋拖网：2 木板 + 2 绳子 + 6 蜘蛛丝，智囊团）能自动捕鱼'].map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul></div>';
 document.getElementById('sToolsBody').innerHTML = S_TOOLS_HTML;
 
 /* ---- Steam 四季表 ---- */
@@ -1330,6 +1355,9 @@ var GS_ALIAS = [
   [/眼球伞/, '巨鹿眼球 雨伞 eyebrella'],
   [/曼德拉草汤/, '曼德拉汤 mandrake'],
   [/曼德拉草/, '曼德拉 排箫 mandrake panflute'],
+  [/海钓竿/, '海钓 钓鱼 海鱼 seafishingrod'],
+  [/智囊团|思索者/, '航海 船 thinktank'],
+  [/航海/, '船 桅杆 锚 舵轮 出海'],
   [/糖豆/, '蜂王浆 jellybeans'],
   [/暖石/, '保暖 降温 thermalstone'],
   [/科学机器/, '一本科技 sciencemachine'],
