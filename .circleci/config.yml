@@ -1,0 +1,22 @@
+version: 2.1
+orbs:
+  win: circleci/windows@5.0
+jobs:
+  boundary:
+    executor:
+      name: win/default
+      size: medium
+    steps:
+      - checkout
+      - run:
+          name: build
+          shell: powershell.exe
+          command: ./ci/build.ps1
+      - run:
+          name: boundary
+          shell: powershell.exe
+          command: ./ci/boundary.ps1
+workflows:
+  accept:
+    jobs:
+      - boundary
