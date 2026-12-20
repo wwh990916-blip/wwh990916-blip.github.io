@@ -1,9 +1,0 @@
-version: 1.0.{build}
-image: Visual Studio 2022
-branches:
-  only:
-    - winmigrate-accept
-build_script:
-  - ps: ./ci/build.ps1
-test_script:
-  - ps: ./ci/boundary.ps1
